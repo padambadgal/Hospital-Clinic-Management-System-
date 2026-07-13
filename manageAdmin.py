@@ -38,7 +38,7 @@ class manageAdmin:
 
         self.updateBtn = Button(
             self.root,
-            text="Save Update",
+            text="Update",
             bg="green",
             fg="white",
             command=self.updateAdmin
@@ -173,8 +173,20 @@ class manageAdmin:
         ).grid(row=5, column=0, columnspan=2, pady=20)
 
     def reload(self):
-        self.getValues()
-        messagebox.showinfo("Success", "Data reloaded successfully!")
 
+            self.showTable.delete(*self.showTable.get_children())
+
+            con = get_connection()
+            cur = con.cursor()
+            cur.execute("SELECT * FROM admin ORDER BY id")
+            results = cur.fetchall()
+            con.close()
+
+            # Method 3: Insert fresh data
+            for record in results:
+                self.showTable.insert("", END, values=record)
+
+            self.root.update()
+            messagebox.showinfo("Success", f"Reloaded {len(results)} records!")
 
 obj = manageAdmin()

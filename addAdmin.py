@@ -6,9 +6,9 @@ class Main:
     def __init__(self):
         self.root = Tk()
         self.root.geometry("700x500")
-        self.root.title("Insert Orders")
+        self.root.title("Add Admin")
 
-        self.mainLabel = Label(self.root, text="Insert Orders",font=("", 28, "bold"))
+        self.mainLabel = Label(self.root, text="Add Admin",font=("", 28, "bold"))
         self.mainLabel.pack(pady=20)
 
         self.formFrame = Frame(self.root)
@@ -72,7 +72,5 @@ class Main:
                 self.txt5.delete(0, "end")
             else:
                 msg.showwarning("Warning", "Please enter valid data")
-
-
-obj = Main()
-
+if __name__ == "__main__":
+    Main()

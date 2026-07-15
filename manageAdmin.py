@@ -8,11 +8,49 @@ class manageAdmin:
         self.root = Tk()
         self.root.title("Manage Admin")
         self.root.geometry("900x450")
+
         self.conn = get_connection()
         self.cr = self.conn.cursor()
-        #self.root = Tk.messagebox.showinfo("Insert Orders",)
 
-        columns = ["id", "name", "email", "mobile", "password", "role","status"]
+        columns = ["id", "name", "email", "mobile", "role","status"]
+
+        self.formFrame = Frame(self.root)
+        self.formFrame.pack(pady=20)
+
+        self.lb = Label(self.formFrame, text="Search Admin", font=("", 14))
+        self.txt = Entry(self.formFrame, font=("", 14))
+        self.btn1 = Button(self.formFrame, text="Search", font=("", 14), command=self.search)
+        self.deleteBtn = Button(
+            self.formFrame,
+            text="Delete",
+            font=("", 14),
+            bg="red",
+            fg="white",
+            command=self.deleteAdmin
+        )
+        self.updateBtn = Button(
+            self.formFrame,
+            text="Update",
+            font=("", 14),
+            bg="green",
+            fg="white",
+            command=self.updateAdmin
+        )
+        self.ReloadBtn = Button(
+            self.formFrame,
+            text="Reload",
+            font=("", 14),
+            bg="yellow",
+            fg="black",
+            command=self.refreshData
+        )
+
+        self.lb.grid(row=0, column=0, padx=10, pady=10)
+        self.txt.grid(row=0, column=1, padx=10)
+        self.btn1.grid(row=0, column=2, padx=10)
+        self.deleteBtn.grid(row=0, column=3, padx=10)
+        self.updateBtn.grid(row=0, column=4, padx=10)
+        self.ReloadBtn.grid(row=0, column=5, padx=10)
 
         self.showTable = ttk.Treeview(self.root,columns=columns)
 
@@ -27,36 +65,23 @@ class manageAdmin:
         self.style.configure("Treeview.Heading", font=("", 14))
         self.getValues()
 
-        self.deleteBtn = Button(
-            self.root,
-            text="Delete",
-            bg="red",
-            fg="white",
-            command=self.deleteAdmin
-        )
-        self.deleteBtn.pack(side=LEFT, padx=20, pady=10)
-
-        self.updateBtn = Button(
-            self.root,
-            text="Update",
-            bg="green",
-            fg="white",
-            command=self.updateAdmin
-        )
-        self.updateBtn.pack(side=LEFT, padx=20, pady=10)
-
-        self.ReloadBtn = Button(
-            self.root,
-            text="Reload",
-            bg="yellow",
-            fg="black",
-            command=self.reload
-        )
-        self.ReloadBtn.pack(side=LEFT, padx=20, pady=10)
         self.root.mainloop()
 
+    def search(self):
+        txt = self.txt.get()
+        q = f"select * from admin where name like '%{txt}%'"
+        self.cr.execute(q)
+        result = self.cr.fetchall()
+        for row in self.showTable.get_children():
+            self.showTable.delete(row)
+        index = 0
+        for i in result:
+            self.showTable.insert("", values=i, index=index)
+            index += 1
+        messagebox.showinfo("Success", f"Found {len(result)} record(s) for '{txt}'.")
+
     def getValues(self):
-        q = "select * from admin"
+        q = "select id,name,email,mobile,role,status from admin"
         self.cr.execute(q)
         result = self.cr.fetchall()
         for row in self.showTable.get_children():
@@ -111,27 +136,23 @@ class manageAdmin:
         Label(self.updateWindow, text="Name", font=font).grid(row=0, column=0, padx=10, pady=10)
         Label(self.updateWindow, text="Email", font=font).grid(row=1, column=0, padx=10, pady=10)
         Label(self.updateWindow, text="Mobile", font=font).grid(row=2, column=0, padx=10, pady=10)
-        Label(self.updateWindow, text="Password", font=font).grid(row=3, column=0, padx=10, pady=10)
         Label(self.updateWindow, text="Role", font=font).grid(row=4, column=0, padx=10, pady=10)
 
         txt1 = Entry(self.updateWindow, font=font, width=30)
         txt2 = Entry(self.updateWindow, font=font, width=30)
         txt3 = Entry(self.updateWindow, font=font, width=30)
         txt4 = Entry(self.updateWindow, font=font, width=30)
-        txt5 = Entry(self.updateWindow, font=font, width=30)
 
         txt1.grid(row=0, column=1, padx=10, pady=10)
         txt2.grid(row=1, column=1, padx=10, pady=10)
         txt3.grid(row=2, column=1, padx=10, pady=10)
-        txt4.grid(row=3, column=1, padx=10, pady=10)
-        txt5.grid(row=4, column=1, padx=10, pady=10)
+        txt4.grid(row=4, column=1, padx=10, pady=10)
 
         # Fill existing data
         txt1.insert(0, row[1])
         txt2.insert(0, row[2])
         txt3.insert(0, row[3])
-        txt4.insert(0, row[4])
-        txt5.insert(0, row[5])
+        txt4.insert(0, row[5])
 
         def saveUpdate():
             con = get_connection()
@@ -142,7 +163,6 @@ class manageAdmin:
                 SET name=%s,
                     email=%s,
                     mobile=%s,
-                    password=%s,
                     role=%s
                 WHERE id = %s \
                 """
@@ -152,41 +172,22 @@ class manageAdmin:
                 txt2.get(),
                 txt3.get(),
                 txt4.get(),
-                txt5.get(),
                 self.admin_id
             ))
 
             con.commit()
             con.close()
 
-            messagebox.showinfo("Success", "Admin updated successfully.")
+            messagebox.showinfo("Success", "Admin updated successfully.", parent=self.updateWindow)
 
             self.updateWindow.destroy()
+            self.conn = get_connection()
+            self.cr = self.conn.cursor()
             self.getValues()
 
-        Button(
-            self.updateWindow,
-            text="Save Update",
-            bg="green",
-            fg="white",
-            command=saveUpdate
-        ).grid(row=5, column=0, columnspan=2, pady=20)
+    def refreshData(self):
+        self.txt.delete(0, "end")
+        self.getValues()
 
-    def reload(self):
-
-            self.showTable.delete(*self.showTable.get_children())
-
-            con = get_connection()
-            cur = con.cursor()
-            cur.execute("SELECT * FROM admin ORDER BY id")
-            results = cur.fetchall()
-            con.close()
-
-            # Method 3: Insert fresh data
-            for record in results:
-                self.showTable.insert("", END, values=record)
-
-            self.root.update()
-            messagebox.showinfo("Success", f"Reloaded {len(results)} records!")
-
-obj = manageAdmin()
+if __name__ == "__main__":
+   manageAdmin()

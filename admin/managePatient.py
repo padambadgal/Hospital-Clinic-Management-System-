@@ -57,7 +57,7 @@ class ManagePatient:
     # ----- New refresh method with message -----
     def refresh_data(self):
         self.load_data()
-        messagebox.showinfo("Refresh", "Data refreshed successfully!")
+        messagebox.showinfo("Refresh", "Data refreshed successfully!",parent=self.root)
 
     # ----- Data Loading & Search -----
     def load_data(self):
@@ -104,7 +104,7 @@ class ManagePatient:
             cursor.execute(query, (like, like, like))
             rows = cursor.fetchall()
             if not rows:
-                messagebox.showinfo("Info", "No Record Found")
+                messagebox.showinfo("Info", "No Record Found",parent=self.root)
             for row in rows:
                 self.tree.insert("", "end", values=(row['id'], row['name'], row['age'],
                                                     row['gender'], row['phone'], row['address'],
@@ -122,7 +122,7 @@ class ManagePatient:
     def get_selected_id(self):
         selected = self.tree.selection()
         if not selected:
-            messagebox.showwarning("Warning", "Please select a record first.")
+            messagebox.showwarning("Warning", "Please select a record first.",parent=self.root)
             return None
         values = self.tree.item(selected[0], "values")
         if values:
@@ -144,7 +144,7 @@ class ManagePatient:
             cursor.execute("SELECT * FROM Patient WHERE id = %s", (patient_id,))
             record = cursor.fetchone()
             if not record:
-                messagebox.showerror("Error", "Record not found.")
+                messagebox.showerror("Error", "Record not found.",parent=self.root)
                 return
         except Exception as e:
             messagebox.showerror("Database Error", str(e))
@@ -234,13 +234,13 @@ class ManagePatient:
             status = status_var.get()
 
             if not all([name, age_str, gender, phone, address, blood_group, medical_history, status]):
-                messagebox.showwarning("Warning", "Please fill all fields.")
+                messagebox.showwarning("Warning", "Please fill all fields.",parent=self.root)
                 return
 
             try:
                 age = int(age_str)
             except ValueError:
-                messagebox.showwarning("Warning", "Age must be a number.")
+                messagebox.showwarning("Warning", "Age must be a number.",parent=self.root)
                 return
 
             conn = None
@@ -253,7 +253,7 @@ class ManagePatient:
                 cursor.execute(query, (name, age, gender, phone, address, blood_group,
                                        medical_history, status, record['id']))
                 conn.commit()
-                messagebox.showinfo("Success", "Patient updated successfully.")
+                messagebox.showinfo("Success", "Patient updated successfully.",parent=self.root)
                 update_win.destroy()
                 self.load_data()
             except Exception as e:
@@ -280,7 +280,7 @@ class ManagePatient:
         if patient_id is None:
             return
 
-        if messagebox.askyesno("Confirm Delete", "Are you sure you want to delete this patient?"):
+        if messagebox.askyesno("Confirm Delete", "Are you sure you want to delete this patient?",parent=self.root):
             conn = None
             cursor = None
             try:
@@ -288,7 +288,7 @@ class ManagePatient:
                 cursor = conn.cursor()
                 cursor.execute("DELETE FROM Patient WHERE id = %s", (patient_id,))
                 conn.commit()
-                messagebox.showinfo("Success", "Patient deleted successfully.")
+                messagebox.showinfo("Success", "Patient deleted successfully.",parent=self.root)
                 self.load_data()
             except Exception as e:
                 messagebox.showerror("Database Error", str(e))

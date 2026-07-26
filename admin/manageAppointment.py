@@ -57,7 +57,7 @@ class ManageAppointment:
     # ----- Refresh with message -----
     def refresh_data(self):
         self.load_data()
-        messagebox.showinfo("Refresh", "Data refreshed successfully!")
+        messagebox.showinfo("Refresh", "Data refreshed successfully!",parent=self.root)
 
     # ----- Helper to get patient and doctor name lists (used in update window) -----
     def get_patient_names(self):
@@ -145,7 +145,7 @@ class ManageAppointment:
             cursor.execute(query, (like, like, like))
             rows = cursor.fetchall()
             if not rows:
-                messagebox.showinfo("Info", "No Record Found")
+                messagebox.showinfo("Info", "No Record Found",parent=self.root)
             for row in rows:
                 self.tree.insert("", "end", values=(row['id'], row['patient_name'], row['doctor_name'],
                                                     row['appointment_date'], row['appointment_time'],
@@ -162,7 +162,7 @@ class ManageAppointment:
     def get_selected_id(self):
         selected = self.tree.selection()
         if not selected:
-            messagebox.showwarning("Warning", "Please select a record first.")
+            messagebox.showwarning("Warning", "Please select a record first.",parent=self.root)
             return None
         values = self.tree.item(selected[0], "values")
         if values:
@@ -190,7 +190,7 @@ class ManageAppointment:
             cursor.execute(query, (appt_id,))
             record = cursor.fetchone()
             if not record:
-                messagebox.showerror("Error", "Record not found.")
+                messagebox.showerror("Error", "Record not found.",parent=self.root)
                 return
         except Exception as e:
             messagebox.showerror("Database Error", str(e))
@@ -273,7 +273,7 @@ class ManageAppointment:
             status = status_var.get()
 
             if not all([patient_name, doctor_name, date, time, status]):
-                messagebox.showwarning("Warning", "Please fill all fields.")
+                messagebox.showwarning("Warning", "Please fill all fields.",parent=self.root)
                 return
 
             # Find IDs
@@ -289,7 +289,7 @@ class ManageAppointment:
                     break
 
             if patient_id is None or doctor_id is None:
-                messagebox.showerror("Error", "Invalid patient or doctor selected.")
+                messagebox.showerror("Error", "Invalid patient or doctor selected.",parent=self.root)
                 return
 
             conn = None
@@ -301,7 +301,7 @@ class ManageAppointment:
                            appointment_time=%s, status=%s WHERE id=%s"""
                 cursor.execute(query, (patient_id, doctor_id, date, time, status, record['id']))
                 conn.commit()
-                messagebox.showinfo("Success", "Appointment updated successfully.")
+                messagebox.showinfo("Success", "Appointment updated successfully.",parent=self.root)
                 update_win.destroy()
                 self.load_data()
             except Exception as e:
@@ -328,7 +328,7 @@ class ManageAppointment:
         if appt_id is None:
             return
 
-        if messagebox.askyesno("Confirm Delete", "Are you sure you want to delete this appointment?"):
+        if messagebox.askyesno("Confirm Delete", "Are you sure you want to delete this appointment?",parent=self.root):
             conn = None
             cursor = None
             try:
@@ -336,7 +336,7 @@ class ManageAppointment:
                 cursor = conn.cursor()
                 cursor.execute("DELETE FROM Appointment WHERE id = %s", (appt_id,))
                 conn.commit()
-                messagebox.showinfo("Success", "Appointment deleted successfully.")
+                messagebox.showinfo("Success", "Appointment deleted successfully.",parent=self.root)
                 self.load_data()
             except Exception as e:
                 messagebox.showerror("Database Error", str(e))

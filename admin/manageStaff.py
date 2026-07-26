@@ -56,7 +56,7 @@ class ManageStaff:
     # ----- New refresh method with message -----
     def refresh_data(self):
         self.load_data()
-        messagebox.showinfo("Refresh", "Data refreshed successfully!")
+        messagebox.showinfo("Refresh", "Data refreshed successfully!",parent=self.root)
 
     # ----- Data Loading & Search (unchanged) -----
     def load_data(self):
@@ -102,7 +102,7 @@ class ManageStaff:
             cursor.execute(query, (like, like, like, like))
             rows = cursor.fetchall()
             if not rows:
-                messagebox.showinfo("Info", "No Record Found")
+                messagebox.showinfo("Info", "No Record Found",parent=self.root)
             for row in rows:
                 self.tree.insert("", "end", values=(row['id'], row['name'], row['email'],
                                                     row['mobile'], row['username'], row['role'],
@@ -119,7 +119,7 @@ class ManageStaff:
     def get_selected_id(self):
         selected = self.tree.selection()
         if not selected:
-            messagebox.showwarning("Warning", "Please select a record first.")
+            messagebox.showwarning("Warning", "Please select a record first.",parent=self.root)
             return None
         values = self.tree.item(selected[0], "values")
         if values:
@@ -141,7 +141,7 @@ class ManageStaff:
             cursor.execute("SELECT * FROM Staff WHERE id = %s", (staff_id,))
             record = cursor.fetchone()
             if not record:
-                messagebox.showerror("Error", "Record not found.")
+                messagebox.showerror("Error", "Record not found.",parent=self.root)
                 return
         except Exception as e:
             messagebox.showerror("Database Error", str(e))
@@ -233,7 +233,7 @@ class ManageStaff:
             status = status_var.get()
 
             if not all([name, email, mobile, username, role, status]):
-                messagebox.showwarning("Warning", "Please fill all fields (except password).")
+                messagebox.showwarning("Warning", "Please fill all fields (except password).",parent=self.root)
                 return
 
             conn = None
@@ -250,7 +250,7 @@ class ManageStaff:
                                WHERE id=%s"""
                     cursor.execute(query, (name, email, mobile, username, role, status, record['id']))
                 conn.commit()
-                messagebox.showinfo("Success", "Staff updated successfully.")
+                messagebox.showinfo("Success", "Staff updated successfully.",parent=self.root)
                 update_win.destroy()
                 self.load_data()
             except Exception as e:
@@ -277,7 +277,7 @@ class ManageStaff:
         if staff_id is None:
             return
 
-        if messagebox.askyesno("Confirm Delete", "Are you sure you want to delete this staff member?"):
+        if messagebox.askyesno("Confirm Delete", "Are you sure you want to delete this staff member?",parent=self.root):
             conn = None
             cursor = None
             try:
@@ -285,7 +285,7 @@ class ManageStaff:
                 cursor = conn.cursor()
                 cursor.execute("DELETE FROM Staff WHERE id = %s", (staff_id,))
                 conn.commit()
-                messagebox.showinfo("Success", "Staff deleted successfully.")
+                messagebox.showinfo("Success", "Staff deleted successfully.",parent=self.root)
                 self.load_data()
             except Exception as e:
                 messagebox.showerror("Database Error", str(e))

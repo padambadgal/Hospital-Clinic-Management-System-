@@ -9,6 +9,7 @@ class ManageAdmin:
         self.root.title("Manage Admin")
         self.root.resizable(False, False)
 
+
         # Center window
         w, h = 800, 500
         sw, sh = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
@@ -71,7 +72,7 @@ class ManageAdmin:
 
     def refresh_data(self):
         self.load_data()
-        messagebox.showinfo("Refresh", "Data refreshed successfully!")
+        messagebox.showinfo("Refresh", "Data refreshed successfully!",parent=self.root)
 
     # ----- Data Loading & Search -----
     def load_data(self):
@@ -116,12 +117,12 @@ class ManageAdmin:
             cursor.execute(query, (like, like, like, like))
             rows = cursor.fetchall()
             if not rows:
-                messagebox.showinfo("Info", "No Record Found")
+                messagebox.showinfo("Info", "No Record Found",parent=self.root)
             for row in rows:
                 self.tree.insert("", "end", values=(row['id'], row['name'], row['email'],
                                                     row['mobile'], row['role'], row['status']))
         except Exception as e:
-            messagebox.showerror("Database Error", str(e))
+            messagebox.showerror("Database Error", str(e),)
         finally:
             if cursor:
                 cursor.close()
@@ -132,7 +133,7 @@ class ManageAdmin:
     def get_selected_id(self):
         selected = self.tree.selection()
         if not selected:
-            messagebox.showwarning("Warning", "Please select a record first.")
+            messagebox.showwarning("Warning", "Please select a record first.",parent=self.root)
             return None
         values = self.tree.item(selected[0], "values")
         if values:
@@ -154,7 +155,7 @@ class ManageAdmin:
             cursor.execute("SELECT * FROM Admin WHERE id = %s", (admin_id,))
             record = cursor.fetchone()
             if not record:
-                messagebox.showerror("Error", "Record not found.")
+                messagebox.showerror("Error", "Record not found.",parent=self.root)
                 return
         except Exception as e:
             messagebox.showerror("Database Error", str(e))
@@ -235,7 +236,7 @@ class ManageAdmin:
             status = status_var.get()
 
             if not all([name, email, mobile, role, status]):
-                messagebox.showwarning("Warning", "Please fill all fields.")
+                messagebox.showwarning("Warning", "Please fill all fields.",parent=self.root)
                 return
 
             # Update – password is NOT changed
@@ -275,7 +276,7 @@ class ManageAdmin:
         if admin_id is None:
             return
 
-        if messagebox.askyesno("Confirm Delete", "Are you sure you want to delete this admin?"):
+        if messagebox.askyesno("Confirm Delete", "Are you sure you want to delete this admin?",parent=self.root):
             conn = None
             cursor = None
             try:
@@ -283,7 +284,7 @@ class ManageAdmin:
                 cursor = conn.cursor()
                 cursor.execute("DELETE FROM Admin WHERE id = %s", (admin_id,))
                 conn.commit()
-                messagebox.showinfo("Success", "Admin deleted successfully.")
+                messagebox.showinfo("Success", "Admin deleted successfully.",parent=self.root)
                 self.load_data()
             except Exception as e:
                 messagebox.showerror("Database Error", str(e))

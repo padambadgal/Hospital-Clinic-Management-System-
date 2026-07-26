@@ -7,51 +7,95 @@ class Prescription:
     def __init__(self, root):
         self.root = root
         self.root.title("Prescription")
-        self.root.geometry("600x400")
         self.root.resizable(False, False)
 
-        frame = ttk.Frame(self.root, padding="20")
-        frame.pack(fill="both", expand=True)
+        # Center window
+        window_width = 500
+        window_height = 380
+        screen_width = self.root.winfo_screenwidth()
+        screen_height = self.root.winfo_screenheight()
+        x = (screen_width - window_width) // 2
+        y = (screen_height - window_height) // 2
+        self.root.geometry(f"{window_width}x{window_height}+{x}+{y}")
+
+        # ----- Main container -----
+        main_frame = ttk.Frame(self.root, padding="0")
+        main_frame.pack(fill="both", expand=True)
+
+        # ----- Header -----
+        header = tk.Frame(main_frame, bg="#2c3e50", height=60)
+        header.pack(fill="x", pady=(0, 15))
+        tk.Label(header, text="📋 Prescription", font=("Arial", 18, "bold"),
+                 bg="#2c3e50", fg="white").pack(pady=10)
+
+        # ----- Form frame -----
+        form = ttk.Frame(main_frame, padding="20")
+        form.pack(fill="both", expand=True)
 
         # Load patients and medicines
         self.patients = self.get_patients()
         self.medicines = self.get_medicines()
 
-        ttk.Label(frame, text="Patient:").grid(row=0, column=0, sticky="e", pady=5)
-        self.patient_combo = ttk.Combobox(frame, values=[p['name'] for p in self.patients], width=28)
+        # Fields
+        ttk.Label(form, text="Patient:").grid(row=0, column=0, sticky="e", pady=5, padx=5)
+        self.patient_combo = ttk.Combobox(
+            form,
+            values=[p['name'] for p in self.patients],
+            width=28,
+            state="readonly"
+        )
         self.patient_combo.grid(row=0, column=1, pady=5)
 
-        ttk.Label(frame, text="Medicine:").grid(row=1, column=0, sticky="e", pady=5)
-        self.medicine_combo = ttk.Combobox(frame, values=[m['name'] for m in self.medicines], width=28)
+        ttk.Label(form, text="Medicine:").grid(row=1, column=0, sticky="e", pady=5, padx=5)
+        self.medicine_combo = ttk.Combobox(
+            form,
+            values=[m['name'] for m in self.medicines],
+            width=28,
+            state="readonly"
+        )
         self.medicine_combo.grid(row=1, column=1, pady=5)
 
-        ttk.Label(frame, text="Dosage:").grid(row=2, column=0, sticky="e", pady=5)
-        self.dosage_entry = ttk.Entry(frame, width=30)
+        ttk.Label(form, text="Dosage:").grid(row=2, column=0, sticky="e", pady=5, padx=5)
+        self.dosage_entry = ttk.Entry(form, width=30)
         self.dosage_entry.grid(row=2, column=1, pady=5)
 
-        ttk.Label(frame, text="Instructions:").grid(row=3, column=0, sticky="e", pady=5)
-        self.instructions_entry = ttk.Entry(frame, width=30)
+        ttk.Label(form, text="Instructions:").grid(row=3, column=0, sticky="e", pady=5, padx=5)
+        self.instructions_entry = ttk.Entry(form, width=30)
         self.instructions_entry.grid(row=3, column=1, pady=5)
 
-        btn_frame = ttk.Frame(frame)
+        # ----- Colored Buttons -----
+        btn_frame = ttk.Frame(form)
         btn_frame.grid(row=4, column=0, columnspan=2, pady=20)
 
-        save_btn = ttk.Button(btn_frame, text="Save Prescription", command=self.save_prescription)
+        save_btn = tk.Button(
+            btn_frame, text="Save Prescription", command=self.save_prescription,
+            bg="#28a745", fg="white", font=("Arial", 10, "bold"),
+            padx=12, pady=2, relief="raised", bd=2
+        )
         save_btn.pack(side="left", padx=5)
 
-        clear_btn = ttk.Button(btn_frame, text="Clear", command=self.clear_fields)
+        clear_btn = tk.Button(
+            btn_frame, text="Clear", command=self.clear_fields,
+            bg="#007bff", fg="white", font=("Arial", 10, "bold"),
+            padx=12, pady=2, relief="raised", bd=2
+        )
         clear_btn.pack(side="left", padx=5)
 
-        close_btn = ttk.Button(btn_frame, text="Close", command=self.root.destroy)
+        close_btn = tk.Button(
+            btn_frame, text="Close", command=self.root.destroy,
+            bg="#dc3545", fg="white", font=("Arial", 10, "bold"),
+            padx=12, pady=2, relief="raised", bd=2
+        )
         close_btn.pack(side="left", padx=5)
 
+    # ----- Helper methods -----
     def get_patients(self):
         conn = None
         cursor = None
         try:
             conn = get_connection()
             cursor = conn.cursor()
-            cursor.execute("SELECT id, name FROM Patient")
+            cursor.execute("SELECT id, name FROM Patient WHERE status='Active'")
             return cursor.fetchall()
         except Exception as e:
             return []
@@ -102,12 +146,25 @@ class Prescription:
             messagebox.showerror("Error", "Invalid patient or medicine")
             return
 
-        # For demonstration, we just show a message. In real system, we'd have a Prescription table.
-        # We can insert into a Prescription table if created.
-        # Since no table defined, we just show info.
-        messagebox.showinfo("Prescription",
-                            f"Prescription saved for {patient_name}\nMedicine: {medicine_name}\nDosage: {dosage}\nInstructions: {instructions}")
-        self.clear_fields()
+        # ----- Insert into Prescription table -----
+        conn = None
+        cursor = None
+        try:
+            conn = get_connection()
+            cursor = conn.cursor()
+            query = """INSERT INTO Prescription (patient_id, medicine_id, dosage, instructions, prescribed_date)
+                       VALUES (%s, %s, %s, %s, CURDATE())"""
+            cursor.execute(query, (patient_id, medicine_id, dosage, instructions))
+            conn.commit()
+            messagebox.showinfo("Success", "Prescription saved successfully.")
+            self.clear_fields()
+        except Exception as e:
+            messagebox.showerror("Database Error", str(e))
+        finally:
+            if cursor:
+                cursor.close()
+            if conn:
+                conn.close()
 
     def clear_fields(self):
         self.patient_combo.set("")

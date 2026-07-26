@@ -7,8 +7,19 @@ class ManageAdmin:
     def __init__(self, root):
         self.root = root
         self.root.title("Manage Admin")
-        self.root.geometry("800x500")
         self.root.resizable(False, False)
+
+        # Center window
+        w, h = 800, 500
+        sw, sh = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
+        x, y = (sw - w) // 2, (sh - h) // 2
+        self.root.geometry(f"{w}x{h}+{x}+{y}")
+
+        # ----- Header -----
+        header = tk.Frame(self.root, bg="#2c3e50", height=60)
+        header.pack(fill="x", pady=(0, 10))
+        tk.Label(header, text="👤 Manage Admin", font=("Arial", 18, "bold"),
+                 bg="#2c3e50", fg="white").pack(pady=10)
 
         # Search Frame
         search_frame = ttk.LabelFrame(self.root, text="Search", padding="10")
@@ -19,7 +30,7 @@ class ManageAdmin:
         self.search_entry.pack(side="left", padx=5)
         search_btn = ttk.Button(search_frame, text="Search", command=self.search_records)
         search_btn.pack(side="left", padx=5)
-        refresh_btn = ttk.Button(search_frame, text="Refresh", command=self.load_data)
+        refresh_btn = ttk.Button(search_frame, text="Refresh", command=self.refresh_data)
         refresh_btn.pack(side="left", padx=5)
 
         # Treeview
@@ -37,23 +48,32 @@ class ManageAdmin:
         scrollbar.pack(side="right", fill="y")
         self.tree.configure(yscrollcommand=scrollbar.set)
 
-        # Buttons (Update, Delete, Close) - placed below the tree
+        # Colored Buttons (main)
         btn_frame = ttk.Frame(self.root)
         btn_frame.pack(pady=10)
 
-        update_btn = ttk.Button(btn_frame, text="Update", command=self.open_update_window)
+        update_btn = tk.Button(btn_frame, text="Update", command=self.open_update_window,
+                               bg="#28a745", fg="white", font=("Arial", 10, "bold"),
+                               padx=10, pady=2, relief="raised", bd=2)
         update_btn.pack(side="left", padx=10)
 
-        delete_btn = ttk.Button(btn_frame, text="Delete", command=self.delete_record)
+        delete_btn = tk.Button(btn_frame, text="Delete", command=self.delete_record,
+                               bg="#dc3545", fg="white", font=("Arial", 10, "bold"),
+                               padx=10, pady=2, relief="raised", bd=2)
         delete_btn.pack(side="left", padx=10)
 
-        close_btn = ttk.Button(btn_frame, text="Close", command=self.root.destroy)
+        close_btn = tk.Button(btn_frame, text="Close", command=self.root.destroy,
+                              bg="#6c757d", fg="white", font=("Arial", 10, "bold"),
+                              padx=10, pady=2, relief="raised", bd=2)
         close_btn.pack(side="left", padx=10)
 
-        # Load initial data
         self.load_data()
 
-    # ----- Data Loading & Search (unchanged) -----
+    def refresh_data(self):
+        self.load_data()
+        messagebox.showinfo("Refresh", "Data refreshed successfully!")
+
+    # ----- Data Loading & Search -----
     def load_data(self):
         for item in self.tree.get_children():
             self.tree.delete(item)
@@ -108,7 +128,7 @@ class ManageAdmin:
             if conn:
                 conn.close()
 
-    # ----- Get selected record's ID -----
+    # ----- Get selected ID -----
     def get_selected_id(self):
         selected = self.tree.selection()
         if not selected:
@@ -116,16 +136,16 @@ class ManageAdmin:
             return None
         values = self.tree.item(selected[0], "values")
         if values:
-            return values[0]  # ID is first column
+            return values[0]
         return None
 
-    # ----- Update: Open new Toplevel window -----
+    # ----- Update window -----
     def open_update_window(self):
         admin_id = self.get_selected_id()
         if admin_id is None:
             return
 
-        # Fetch full record from DB to pre‑fill the form
+        # Fetch record
         conn = None
         cursor = None
         try:
@@ -145,88 +165,92 @@ class ManageAdmin:
             if conn:
                 conn.close()
 
-        # Create the update window
+        # Update window
         update_win = tk.Toplevel(self.root)
         update_win.title("Update Admin")
-        update_win.geometry("400x350")
+        update_win.geometry("400x370")
         update_win.resizable(False, False)
-        update_win.grab_set()  # Make it modal (optional)
+        update_win.grab_set()
 
-        # Form fields
+        heading = ttk.Label(update_win, text="Update Admin", font=("Arial", 14, "bold"))
+        heading.pack(pady=(10, 0))
+
         fields_frame = ttk.LabelFrame(update_win, text="Admin Details", padding="10")
         fields_frame.pack(fill="both", expand=True, padx=10, pady=10)
 
-        # Row 0
+        # ID (read‑only)
         ttk.Label(fields_frame, text="ID:").grid(row=0, column=0, sticky="e", pady=2, padx=5)
         id_var = tk.StringVar(value=record['id'])
         id_entry = ttk.Entry(fields_frame, textvariable=id_var, state="readonly", width=25)
         id_entry.grid(row=0, column=1, pady=2)
 
+        # Name
         ttk.Label(fields_frame, text="Name:").grid(row=1, column=0, sticky="e", pady=2, padx=5)
         name_var = tk.StringVar(value=record['name'])
         name_entry = ttk.Entry(fields_frame, textvariable=name_var, width=25)
         name_entry.grid(row=1, column=1, pady=2)
 
+        # Email
         ttk.Label(fields_frame, text="Email:").grid(row=2, column=0, sticky="e", pady=2, padx=5)
         email_var = tk.StringVar(value=record['email'])
         email_entry = ttk.Entry(fields_frame, textvariable=email_var, width=25)
         email_entry.grid(row=2, column=1, pady=2)
 
+        # Mobile
         ttk.Label(fields_frame, text="Mobile:").grid(row=3, column=0, sticky="e", pady=2, padx=5)
         mobile_var = tk.StringVar(value=record['mobile'])
         mobile_entry = ttk.Entry(fields_frame, textvariable=mobile_var, width=25)
         mobile_entry.grid(row=3, column=1, pady=2)
 
+        # Password – now readonly, shows placeholder
         ttk.Label(fields_frame, text="Password:").grid(row=4, column=0, sticky="e", pady=2, padx=5)
-        pass_var = tk.StringVar()
-        pass_entry = ttk.Entry(fields_frame, textvariable=pass_var, show="*", width=25)
+        pass_var = tk.StringVar(value="••••••••")  # placeholder
+        pass_entry = ttk.Entry(fields_frame, textvariable=pass_var, state="readonly", show="*", width=25)
         pass_entry.grid(row=4, column=1, pady=2)
-        ttk.Label(fields_frame, text="(Leave blank to keep current)").grid(row=5, column=1, sticky="w")
+        ttk.Label(fields_frame, text="(Password cannot be changed)").grid(row=5, column=1, sticky="w")
 
+        # Role
         ttk.Label(fields_frame, text="Role:").grid(row=6, column=0, sticky="e", pady=2, padx=5)
         role_var = tk.StringVar(value=record['role'])
-        role_combo = ttk.Combobox(fields_frame, textvariable=role_var, values=["Super Admin", "Admin"], width=22)
+        role_combo = ttk.Combobox(fields_frame, textvariable=role_var,
+                                  values=["Super Admin", "Admin"], width=22, state="readonly")
         role_combo.grid(row=6, column=1, pady=2)
 
+        # Status
         ttk.Label(fields_frame, text="Status:").grid(row=7, column=0, sticky="e", pady=2, padx=5)
         status_var = tk.StringVar(value=record['status'])
-        status_combo = ttk.Combobox(fields_frame, textvariable=status_var, values=["Active", "Inactive"], width=22)
+        status_combo = ttk.Combobox(fields_frame, textvariable=status_var,
+                                    values=["Active", "Inactive"], width=22, state="readonly")
         status_combo.grid(row=7, column=1, pady=2)
 
-        # Button frame
+        # Colored buttons (Save, Cancel)
         btn_frame = ttk.Frame(update_win)
         btn_frame.pack(pady=10)
 
         def save_changes():
-            # Gather data
             name = name_var.get().strip()
             email = email_var.get().strip()
             mobile = mobile_var.get().strip()
-            password = pass_var.get().strip()
             role = role_var.get()
             status = status_var.get()
 
             if not all([name, email, mobile, role, status]):
-                messagebox.showwarning("Warning", "Please fill all fields (except password).")
+                messagebox.showwarning("Warning", "Please fill all fields.")
                 return
 
-            # Update DB
+            # Update – password is NOT changed
             conn = None
             cursor = None
             try:
                 conn = get_connection()
                 cursor = conn.cursor()
-                if password:
-                    query = """UPDATE Admin SET name=%s, email=%s, mobile=%s, password=%s, role=%s, status=%s 
-                               WHERE id=%s"""
-                    cursor.execute(query, (name, email, mobile, password, role, status, record['id']))
-                else:
-                    query = """UPDATE Admin SET name=%s, email=%s, mobile=%s, role=%s, status=%s WHERE id=%s"""
-                    cursor.execute(query, (name, email, mobile, role, status, record['id']))
+                query = """UPDATE Admin SET name=%s, email=%s, mobile=%s, role=%s, status=%s 
+                           WHERE id=%s"""
+                cursor.execute(query, (name, email, mobile, role, status, record['id']))
                 conn.commit()
-                messagebox.showinfo("Success", "Admin updated successfully.")
+                messagebox.showinfo("Success", "Admin updated successfully (password unchanged).")
                 update_win.destroy()
-                self.load_data()  # Refresh main tree
+                self.load_data()
             except Exception as e:
                 messagebox.showerror("Database Error", str(e))
             finally:
@@ -235,13 +259,17 @@ class ManageAdmin:
                 if conn:
                     conn.close()
 
-        save_btn = ttk.Button(btn_frame, text="Save", command=save_changes)
+        save_btn = tk.Button(btn_frame, text="Save", command=save_changes,
+                             bg="#28a745", fg="white", font=("Arial", 10, "bold"),
+                             padx=10, pady=2, relief="raised", bd=2)
         save_btn.pack(side="left", padx=10)
 
-        cancel_btn = ttk.Button(btn_frame, text="Cancel", command=update_win.destroy)
+        cancel_btn = tk.Button(btn_frame, text="Cancel", command=update_win.destroy,
+                               bg="#6c757d", fg="white", font=("Arial", 10, "bold"),
+                               padx=10, pady=2, relief="raised", bd=2)
         cancel_btn.pack(side="left", padx=10)
 
-    # ----- Delete: Confirm then delete -----
+    # ----- Delete record -----
     def delete_record(self):
         admin_id = self.get_selected_id()
         if admin_id is None:

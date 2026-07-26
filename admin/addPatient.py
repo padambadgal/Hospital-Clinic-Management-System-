@@ -2,66 +2,79 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 from connection import get_connection
 
-
 class AddPatient:
     def __init__(self, root):
         self.root = root
         self.root.title("Add Patient")
-        self.root.geometry("500x450")
         self.root.resizable(False, False)
 
-        frame = ttk.Frame(self.root, padding="20")
-        frame.pack(fill="both", expand=True)
+        window_width, window_height = 500, 500
+        self.center_window(window_width, window_height)
 
-        # Fields
-        ttk.Label(frame, text="Name:").grid(row=0, column=0, sticky="e", pady=5)
-        self.name_entry = ttk.Entry(frame, width=30)
+        main_frame = ttk.Frame(self.root, padding="0")
+        main_frame.pack(fill="both", expand=True)
+
+        header = tk.Frame(main_frame, bg="#2c3e50", height=60)
+        header.pack(fill="x", pady=(0, 15))
+        tk.Label(header, text="🧑‍🤝‍🧑 Add Patient", font=("Arial", 18, "bold"),
+                 bg="#2c3e50", fg="white").pack(pady=10)
+
+        form = ttk.Frame(main_frame, padding="20")
+        form.pack(fill="both", expand=True)
+
+        ttk.Label(form, text="Name:").grid(row=0, column=0, sticky="e", pady=5, padx=5)
+        self.name_entry = ttk.Entry(form, width=30)
         self.name_entry.grid(row=0, column=1, pady=5)
 
-        ttk.Label(frame, text="Age:").grid(row=1, column=0, sticky="e", pady=5)
-        self.age_entry = ttk.Entry(frame, width=30)
+        ttk.Label(form, text="Age:").grid(row=1, column=0, sticky="e", pady=5, padx=5)
+        self.age_entry = ttk.Entry(form, width=30)
         self.age_entry.grid(row=1, column=1, pady=5)
 
-        ttk.Label(frame, text="Gender:").grid(row=2, column=0, sticky="e", pady=5)
-        self.gender_combo = ttk.Combobox(frame, values=["Male", "Female", "Other"], width=28)
+        ttk.Label(form, text="Gender:").grid(row=2, column=0, sticky="e", pady=5, padx=5)
+        self.gender_combo = ttk.Combobox(form, values=["Male", "Female", "Other"], width=28, state="readonly")
         self.gender_combo.grid(row=2, column=1, pady=5)
         self.gender_combo.current(0)
 
-        ttk.Label(frame, text="Phone:").grid(row=3, column=0, sticky="e", pady=5)
-        self.phone_entry = ttk.Entry(frame, width=30)
+        ttk.Label(form, text="Phone:").grid(row=3, column=0, sticky="e", pady=5, padx=5)
+        self.phone_entry = ttk.Entry(form, width=30)
         self.phone_entry.grid(row=3, column=1, pady=5)
 
-        ttk.Label(frame, text="Address:").grid(row=4, column=0, sticky="e", pady=5)
-        self.address_entry = ttk.Entry(frame, width=30)
+        ttk.Label(form, text="Address:").grid(row=4, column=0, sticky="e", pady=5, padx=5)
+        self.address_entry = ttk.Entry(form, width=30)
         self.address_entry.grid(row=4, column=1, pady=5)
 
-        ttk.Label(frame, text="Blood Group:").grid(row=5, column=0, sticky="e", pady=5)
-        self.blood_combo = ttk.Combobox(frame, values=["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"], width=28)
+        ttk.Label(form, text="Blood Group:").grid(row=5, column=0, sticky="e", pady=5, padx=5)
+        self.blood_combo = ttk.Combobox(
+            form, values=["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"],
+            width=28, state="readonly"
+        )
         self.blood_combo.grid(row=5, column=1, pady=5)
         self.blood_combo.current(0)
 
-        ttk.Label(frame, text="Medical History:").grid(row=6, column=0, sticky="e", pady=5)
-        self.history_entry = ttk.Entry(frame, width=30)
+        ttk.Label(form, text="Medical History:").grid(row=6, column=0, sticky="e", pady=5, padx=5)
+        self.history_entry = ttk.Entry(form, width=30)
         self.history_entry.grid(row=6, column=1, pady=5)
 
-        ttk.Label(frame, text="Status:").grid(row=7, column=0, sticky="e", pady=5)
-        self.status_combo = ttk.Combobox(frame, values=["Active", "Inactive"], width=28)
+        ttk.Label(form, text="Status:").grid(row=7, column=0, sticky="e", pady=5, padx=5)
+        self.status_combo = ttk.Combobox(form, values=["Active", "Inactive"], width=28, state="readonly")
         self.status_combo.grid(row=7, column=1, pady=5)
         self.status_combo.current(0)
 
-        # Buttons
-        btn_frame = ttk.Frame(frame)
+        btn_frame = ttk.Frame(form)
         btn_frame.grid(row=8, column=0, columnspan=2, pady=20)
+        for text, cmd, color in [("Save", self.save_patient, "#28a745"),
+                                 ("Clear", self.clear_fields, "#007bff"),
+                                 ("Close", self.root.destroy, "#dc3545")]:
+            btn = tk.Button(btn_frame, text=text, command=cmd, bg=color, fg="white",
+                            font=("Arial", 10, "bold"), padx=12, pady=2, relief="raised", bd=2)
+            btn.pack(side="left", padx=5)
 
-        save_btn = ttk.Button(btn_frame, text="Save", command=self.save_patient)
-        save_btn.pack(side="left", padx=5)
+    def center_window(self, w, h):
+        sw, sh = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
+        x, y = (sw - w) // 2, (sh - h) // 2
+        self.root.geometry(f"{w}x{h}+{x}+{y}")
 
-        clear_btn = ttk.Button(btn_frame, text="Clear", command=self.clear_fields)
-        clear_btn.pack(side="left", padx=5)
-
-        close_btn = ttk.Button(btn_frame, text="Close", command=self.root.destroy)
-        close_btn.pack(side="left", padx=5)
-
+    # ----- save_patient and clear_fields unchanged -----
     def save_patient(self):
         name = self.name_entry.get().strip()
         age = self.age_entry.get().strip()

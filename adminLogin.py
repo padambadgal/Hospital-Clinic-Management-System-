@@ -1,56 +1,111 @@
+import tkinter as tk
+from tkinter import ttk, messagebox
 from connection import get_connection
-from tkinter import *
-import tkinter.messagebox as msg
-import adminDashboard
 
-class Main:
-    def __init__(self):
-        self.root = Tk()
-        self.root.geometry("700x500")
+
+class AdminLogin:
+    def __init__(self, root):
+        self.root = root
         self.root.title("Admin Login")
+        self.root.resizable(False, False)
 
-        self.mainLabel = Label(self.root, text="Admin Login",font=("", 28, "bold"))
-        self.mainLabel.pack(pady=20)
+        # Set window size and center it
+        window_width = 420
+        window_height = 380
+        screen_width = self.root.winfo_screenwidth()
+        screen_height = self.root.winfo_screenheight()
+        x = (screen_width - window_width) // 2
+        y = (screen_height - window_height) // 2
+        self.root.geometry(f"{window_width}x{window_height}+{x}+{y}")
 
-        self.formFrame = Frame(self.root)
-        self.formFrame.pack(pady=20)
-        self.font = ("", 16)
+        # Main container with padding and a subtle border
+        main_frame = ttk.Frame(self.root, padding="30", relief="raised", borderwidth=2)
+        main_frame.pack(fill="both", expand=True)
 
-        self.lb1 = Label(self.formFrame, text="Enter Email", font=self.font)
-        self.lb2 = Label(self.formFrame, text="Enter Password", font=self.font)
-        self.lb1.grid(row=0, column=0, padx=10, pady=10)
-        self.lb2.grid(row=1, column=0, padx=10, pady=10)
+        # ---- Header (with background color) ----
+        header_frame = tk.Frame(main_frame, bg="#2c3e50", height=70)
+        header_frame.pack(fill="x", pady=(0, 20))
 
-        self.txt1 = Entry(self.formFrame, font=self.font)
-        self.txt2 = Entry(self.formFrame, font=self.font, show="*")
-        self.txt1.grid(row=0, column=1, padx=10, pady=10)
-        self.txt2.grid(row=1, column=1, padx=10, pady=10)
+        header_label = tk.Label(header_frame, text="🏥 Admin Login", font=("Arial", 20, "bold"),
+                                bg="#2c3e50", fg="white")
+        header_label.pack(pady=15)
 
-        self.submitBtn = Button(self.root, text="Submit", font=self.font, command=self.login)
-        self.submitBtn.pack(pady=20)
+        # ---- Form fields ----
+        # Email
+        ttk.Label(main_frame, text="Email Address:", font=("Arial", 10)).pack(anchor="w", pady=(0, 2))
+        self.email_entry = ttk.Entry(main_frame, width=35, font=("Arial", 11))
+        self.email_entry.pack(pady=(0, 12), ipady=2)
 
-        self.root.mainloop()
+        # Password
+        ttk.Label(main_frame, text="Password:", font=("Arial", 10)).pack(anchor="w", pady=(0, 2))
+        self.pass_entry = ttk.Entry(main_frame, width=35, show="*", font=("Arial", 11))
+        self.pass_entry.pack(pady=(0, 20), ipady=2)
 
+        # ---- Login Button (colored) ----
+        login_btn = tk.Button(main_frame, text="Login", command=self.login,
+                              bg="#27ae60", fg="white", font=("Arial", 12, "bold"),
+                              padx=20, pady=5, relief="raised", bd=2,
+                              activebackground="#2ecc71", activeforeground="white")
+        login_btn.pack(pady=5)
+
+        # Bind Enter key
+        self.root.bind('<Return>', lambda e: self.login())
+
+    # ----- login() remains unchanged -----
     def login(self):
-        self.email = self.txt1.get()
-        self.password = self.txt2.get()
+        email = self.email_entry.get().strip()
+        password = self.pass_entry.get().strip()
+        if not email or not password:
+            messagebox.showwarning("Warning", "Please enter email and password")
+            return
 
-        if self.email == "" or self.password == "":
-            msg.showwarning("Warning", "Please enter all fields")
-        else:
-            self.conn = get_connection()
-            self.cr = self.conn.cursor()
-            q = f"select * from admin where email='{self.email}' and password='{self.password}'"
-            self.cr.execute(q)
-            result = self.cr.fetchone()
-            if result == None:
-                msg.showwarning("Warning", "Invalid Email/Password")
+        conn = None
+        cursor = None
+        try:
+            conn = get_connection()
+            cursor = conn.cursor()
+            query = "SELECT email, password, role, status FROM Admin WHERE email = %s"
+            cursor.execute(query, (email,))
+            admin = cursor.fetchone()
+
+            if not admin:
+                messagebox.showerror("Error", "Invalid Email or Password")
+                return
+
+            if admin['password'] != password:
+                messagebox.showerror("Error", "Invalid Email or Password")
+                return
+
+            if admin['status'].lower() != 'active':
+                messagebox.showerror("Error", "Your account is inactive. Please contact administrator.")
+                return
+
+            role = admin['role']
+            self.root.destroy()
+
+            if role.lower() == 'admin':
+                root_dash = tk.Tk()
+                from adminDashboard import AdminDashboard
+                app = AdminDashboard(root_dash)
+                root_dash.mainloop()
+            elif role.lower() == 'receptionist':
+                root_dash = tk.Tk()
+                from staffDashboard import StaffDashboard
+                app = StaffDashboard(root_dash)
+                root_dash.mainloop()
             else:
-                msg.showinfo("Succees", "Login Successfull")
-                self.root.destroy()
-                id = result[0]
-                name = result[1]
-                adminDashboard.Main(id, name)
+                messagebox.showerror("Error", "Unknown role. Please contact administrator.")
 
-if __name__ == '__main__':
-    Main()
+        except Exception as e:
+            messagebox.showerror("Database Error", str(e))
+        finally:
+            if cursor:
+                cursor.close()
+            if conn:
+                conn.close()
+
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = AdminLogin(root)
+    root.mainloop()

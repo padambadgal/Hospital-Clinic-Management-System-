@@ -2,55 +2,66 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 from connection import get_connection
 
-
 class AddBilling:
     def __init__(self, root):
         self.root = root
         self.root.title("Add Billing")
-        self.root.geometry("500x400")
         self.root.resizable(False, False)
 
-        frame = ttk.Frame(self.root, padding="20")
-        frame.pack(fill="both", expand=True)
+        window_width, window_height = 500, 460
+        self.center_window(window_width, window_height)
 
-        # Load patients and appointments
+        main_frame = ttk.Frame(self.root, padding="0")
+        main_frame.pack(fill="both", expand=True)
+
+        header = tk.Frame(main_frame, bg="#2c3e50", height=60)
+        header.pack(fill="x", pady=(0, 15))
+        tk.Label(header, text="💰 Add Billing", font=("Arial", 18, "bold"),
+                 bg="#2c3e50", fg="white").pack(pady=10)
+
+        form = ttk.Frame(main_frame, padding="20")
+        form.pack(fill="both", expand=True)
+
         self.patients = self.get_patients()
         self.appointments = self.get_appointments()
 
-        ttk.Label(frame, text="Patient:").grid(row=0, column=0, sticky="e", pady=5)
-        self.patient_combo = ttk.Combobox(frame, values=[p['name'] for p in self.patients], width=28)
+        ttk.Label(form, text="Patient:").grid(row=0, column=0, sticky="e", pady=5, padx=5)
+        self.patient_combo = ttk.Combobox(form, values=[p['name'] for p in self.patients], width=28, state="readonly")
         self.patient_combo.grid(row=0, column=1, pady=5)
 
-        ttk.Label(frame, text="Appointment:").grid(row=1, column=0, sticky="e", pady=5)
-        self.appointment_combo = ttk.Combobox(frame, values=[f"{a['id']} - {a['date']}" for a in self.appointments], width=28)
+        ttk.Label(form, text="Appointment:").grid(row=1, column=0, sticky="e", pady=5, padx=5)
+        self.appointment_combo = ttk.Combobox(form,
+            values=[f"{a['id']} - {a['date']}" for a in self.appointments], width=28, state="readonly")
         self.appointment_combo.grid(row=1, column=1, pady=5)
 
-        ttk.Label(frame, text="Total Amount:").grid(row=2, column=0, sticky="e", pady=5)
-        self.total_entry = ttk.Entry(frame, width=30)
+        ttk.Label(form, text="Total Amount:").grid(row=2, column=0, sticky="e", pady=5, padx=5)
+        self.total_entry = ttk.Entry(form, width=30)
         self.total_entry.grid(row=2, column=1, pady=5)
 
-        ttk.Label(frame, text="Paid Amount:").grid(row=3, column=0, sticky="e", pady=5)
-        self.paid_entry = ttk.Entry(frame, width=30)
+        ttk.Label(form, text="Paid Amount:").grid(row=3, column=0, sticky="e", pady=5, padx=5)
+        self.paid_entry = ttk.Entry(form, width=30)
         self.paid_entry.grid(row=3, column=1, pady=5)
 
-        ttk.Label(frame, text="Payment Status:").grid(row=4, column=0, sticky="e", pady=5)
-        self.status_combo = ttk.Combobox(frame, values=["Paid", "Unpaid", "Partial"], width=28)
+        ttk.Label(form, text="Payment Status:").grid(row=4, column=0, sticky="e", pady=5, padx=5)
+        self.status_combo = ttk.Combobox(form, values=["Paid", "Unpaid"], width=28, state="readonly")
         self.status_combo.grid(row=4, column=1, pady=5)
         self.status_combo.current(0)
 
-        # Buttons
-        btn_frame = ttk.Frame(frame)
+        btn_frame = ttk.Frame(form)
         btn_frame.grid(row=5, column=0, columnspan=2, pady=20)
+        for text, cmd, color in [("Save", self.save_billing, "#28a745"),
+                                 ("Clear", self.clear_fields, "#007bff"),
+                                 ("Close", self.root.destroy, "#dc3545")]:
+            btn = tk.Button(btn_frame, text=text, command=cmd, bg=color, fg="white",
+                            font=("Arial", 10, "bold"), padx=12, pady=2, relief="raised", bd=2)
+            btn.pack(side="left", padx=5)
 
-        save_btn = ttk.Button(btn_frame, text="Save", command=self.save_billing)
-        save_btn.pack(side="left", padx=5)
+    def center_window(self, w, h):
+        sw, sh = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
+        x, y = (sw - w) // 2, (sh - h) // 2
+        self.root.geometry(f"{w}x{h}+{x}+{y}")
 
-        clear_btn = ttk.Button(btn_frame, text="Clear", command=self.clear_fields)
-        clear_btn.pack(side="left", padx=5)
-
-        close_btn = ttk.Button(btn_frame, text="Close", command=self.root.destroy)
-        close_btn.pack(side="left", padx=5)
-
+    # ----- Helper methods (unchanged) -----
     def get_patients(self):
         conn = None
         cursor = None

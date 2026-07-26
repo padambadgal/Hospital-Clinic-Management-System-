@@ -1,11 +1,21 @@
 import pymysql
 
+
 def get_connection():
-    connection =  pymysql.connect(
+    return pymysql.connect(
         host="localhost",
+        port=3306,
         user="root",
         password="Mysql@2026",
         database="hospital_clinic_management",
-        port=3306
+        cursorclass=pymysql.cursors.DictCursor
     )
-    return connection
+
+
+if __name__ == "__main__":
+    try:
+        conn = get_connection()
+        print("Database Connected Successfully")
+        conn.close()
+    except Exception as e:
+        print(e)

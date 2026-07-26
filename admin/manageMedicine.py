@@ -2,55 +2,61 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 from connection import get_connection
 
-
 class ManageMedicine:
     def __init__(self, root):
         self.root = root
         self.root.title("Manage Medicine")
-        self.root.geometry("900x550")
         self.root.resizable(False, False)
+
+        w, h = 900, 550
+        sw, sh = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
+        x, y = (sw - w) // 2, (sh - h) // 2
+        self.root.geometry(f"{w}x{h}+{x}+{y}")
+
+        header = tk.Frame(self.root, bg="#2c3e50", height=60)
+        header.pack(fill="x", pady=(0, 10))
+        tk.Label(header, text="💊 Manage Medicine", font=("Arial", 18, "bold"),
+                 bg="#2c3e50", fg="white").pack(pady=10)
 
         # Search Frame
         search_frame = ttk.LabelFrame(self.root, text="Search", padding="10")
         search_frame.pack(fill="x", padx=10, pady=5)
-
         ttk.Label(search_frame, text="Search by Name/Category/ID:").pack(side="left", padx=5)
         self.search_entry = ttk.Entry(search_frame, width=30)
         self.search_entry.pack(side="left", padx=5)
         search_btn = ttk.Button(search_frame, text="Search", command=self.search_records)
         search_btn.pack(side="left", padx=5)
-        refresh_btn = ttk.Button(search_frame, text="Refresh", command=self.load_data)
+        refresh_btn = ttk.Button(search_frame, text="Refresh", command=self.refresh_data)
         refresh_btn.pack(side="left", padx=5)
 
         # Treeview
         tree_frame = ttk.Frame(self.root)
         tree_frame.pack(fill="both", expand=True, padx=10, pady=5)
-
         columns = ("ID", "Name", "Category", "Quantity", "Price", "Expiry Date", "Status", "Created At")
         self.tree = ttk.Treeview(tree_frame, columns=columns, show="headings")
         for col in columns:
             self.tree.heading(col, text=col)
             self.tree.column(col, width=100)
         self.tree.pack(side="left", fill="both", expand=True)
-
         scrollbar = ttk.Scrollbar(tree_frame, orient="vertical", command=self.tree.yview)
         scrollbar.pack(side="right", fill="y")
         self.tree.configure(yscrollcommand=scrollbar.set)
 
-        # Buttons (Update, Delete, Close)
         btn_frame = ttk.Frame(self.root)
         btn_frame.pack(pady=10)
-
-        update_btn = ttk.Button(btn_frame, text="Update", command=self.open_update_window)
-        update_btn.pack(side="left", padx=10)
-
-        delete_btn = ttk.Button(btn_frame, text="Delete", command=self.delete_record)
-        delete_btn.pack(side="left", padx=10)
-
-        close_btn = ttk.Button(btn_frame, text="Close", command=self.root.destroy)
-        close_btn.pack(side="left", padx=10)
+        for text, cmd, color in [("Update", self.open_update_window, "#28a745"),
+                                 ("Delete", self.delete_record, "#dc3545"),
+                                 ("Close", self.root.destroy, "#6c757d")]:
+            btn = tk.Button(btn_frame, text=text, command=cmd, bg=color, fg="white",
+                            font=("Arial", 10, "bold"), padx=10, pady=2, relief="raised", bd=2)
+            btn.pack(side="left", padx=10)
 
         self.load_data()
+
+    # ----- New refresh method with message -----
+    def refresh_data(self):
+        self.load_data()
+        messagebox.showinfo("Refresh", "Data refreshed successfully!")
 
     # ----- Data Loading & Search -----
     def load_data(self):
@@ -128,7 +134,7 @@ class ManageMedicine:
         if medicine_id is None:
             return
 
-        # Fetch full record from DB
+        # Fetch full record
         conn = None
         cursor = None
         try:
@@ -151,9 +157,13 @@ class ManageMedicine:
         # Create update window
         update_win = tk.Toplevel(self.root)
         update_win.title("Update Medicine")
-        update_win.geometry("500x430")
+        update_win.geometry("500x450")  # slightly taller for heading
         update_win.resizable(False, False)
         update_win.grab_set()
+
+        # Heading
+        heading = ttk.Label(update_win, text="Update Medicine", font=("Arial", 14, "bold"))
+        heading.pack(pady=(10, 0))
 
         fields_frame = ttk.LabelFrame(update_win, text="Medicine Details", padding="10")
         fields_frame.pack(fill="both", expand=True, padx=10, pady=10)
@@ -194,19 +204,18 @@ class ManageMedicine:
         expiry_entry = ttk.Entry(fields_frame, textvariable=expiry_var, width=25)
         expiry_entry.grid(row=5, column=1, pady=5)
 
-        # Row 6: Status
+        # Row 6: Status (readonly)
         ttk.Label(fields_frame, text="Status:").grid(row=6, column=0, sticky="e", pady=5, padx=5)
         status_var = tk.StringVar(value=record['status'])
         status_combo = ttk.Combobox(fields_frame, textvariable=status_var,
-                                    values=["Active", "Inactive"], width=22)
+                                    values=["Active", "Inactive"], width=22, state="readonly")
         status_combo.grid(row=6, column=1, pady=5)
 
-        # Buttons
+        # ----- Colored Buttons for update window -----
         btn_frame = ttk.Frame(update_win)
         btn_frame.pack(pady=10)
 
         def save_changes():
-            # Gather data
             name = name_var.get().strip()
             category = cat_var.get().strip()
             qty_str = qty_var.get().strip()
@@ -225,7 +234,6 @@ class ManageMedicine:
                 messagebox.showwarning("Warning", "Quantity must be an integer and Price must be a number.")
                 return
 
-            # Update DB
             conn = None
             cursor = None
             try:
@@ -237,7 +245,7 @@ class ManageMedicine:
                 conn.commit()
                 messagebox.showinfo("Success", "Medicine updated successfully.")
                 update_win.destroy()
-                self.load_data()  # Refresh main tree
+                self.load_data()
             except Exception as e:
                 messagebox.showerror("Database Error", str(e))
             finally:
@@ -246,10 +254,14 @@ class ManageMedicine:
                 if conn:
                     conn.close()
 
-        save_btn = ttk.Button(btn_frame, text="Save", command=save_changes)
+        save_btn = tk.Button(btn_frame, text="Save", command=save_changes,
+                             bg="#28a745", fg="white", font=("Arial", 10, "bold"),
+                             padx=10, pady=2, relief="raised", bd=2)
         save_btn.pack(side="left", padx=10)
 
-        cancel_btn = ttk.Button(btn_frame, text="Cancel", command=update_win.destroy)
+        cancel_btn = tk.Button(btn_frame, text="Cancel", command=update_win.destroy,
+                               bg="#6c757d", fg="white", font=("Arial", 10, "bold"),
+                               padx=10, pady=2, relief="raised", bd=2)
         cancel_btn.pack(side="left", padx=10)
 
     # ----- Delete: Confirm then delete -----

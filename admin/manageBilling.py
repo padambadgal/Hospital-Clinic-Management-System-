@@ -2,55 +2,61 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 from connection import get_connection
 
-
 class ManageBilling:
     def __init__(self, root):
         self.root = root
         self.root.title("Manage Billing")
-        self.root.geometry("1000x550")
         self.root.resizable(False, False)
+
+        w, h = 1000, 550
+        sw, sh = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
+        x, y = (sw - w) // 2, (sh - h) // 2
+        self.root.geometry(f"{w}x{h}+{x}+{y}")
+
+        header = tk.Frame(self.root, bg="#2c3e50", height=60)
+        header.pack(fill="x", pady=(0, 10))
+        tk.Label(header, text="💰 Manage Billing", font=("Arial", 18, "bold"),
+                 bg="#2c3e50", fg="white").pack(pady=10)
 
         # Search Frame
         search_frame = ttk.LabelFrame(self.root, text="Search", padding="10")
         search_frame.pack(fill="x", padx=10, pady=5)
-
         ttk.Label(search_frame, text="Search by Patient/ID:").pack(side="left", padx=5)
         self.search_entry = ttk.Entry(search_frame, width=30)
         self.search_entry.pack(side="left", padx=5)
         search_btn = ttk.Button(search_frame, text="Search", command=self.search_records)
         search_btn.pack(side="left", padx=5)
-        refresh_btn = ttk.Button(search_frame, text="Refresh", command=self.load_data)
+        refresh_btn = ttk.Button(search_frame, text="Refresh", command=self.refresh_data)
         refresh_btn.pack(side="left", padx=5)
 
         # Treeview
         tree_frame = ttk.Frame(self.root)
         tree_frame.pack(fill="both", expand=True, padx=10, pady=5)
-
         columns = ("ID", "Patient", "Appointment", "Total", "Paid", "Payment Status", "Billing Date")
         self.tree = ttk.Treeview(tree_frame, columns=columns, show="headings")
         for col in columns:
             self.tree.heading(col, text=col)
             self.tree.column(col, width=100)
         self.tree.pack(side="left", fill="both", expand=True)
-
         scrollbar = ttk.Scrollbar(tree_frame, orient="vertical", command=self.tree.yview)
         scrollbar.pack(side="right", fill="y")
         self.tree.configure(yscrollcommand=scrollbar.set)
 
-        # Buttons (Update, Delete, Close)
         btn_frame = ttk.Frame(self.root)
         btn_frame.pack(pady=10)
-
-        update_btn = ttk.Button(btn_frame, text="Update", command=self.open_update_window)
-        update_btn.pack(side="left", padx=10)
-
-        delete_btn = ttk.Button(btn_frame, text="Delete", command=self.delete_record)
-        delete_btn.pack(side="left", padx=10)
-
-        close_btn = ttk.Button(btn_frame, text="Close", command=self.root.destroy)
-        close_btn.pack(side="left", padx=10)
+        for text, cmd, color in [("Update", self.open_update_window, "#28a745"),
+                                 ("Delete", self.delete_record, "#dc3545"),
+                                 ("Close", self.root.destroy, "#6c757d")]:
+            btn = tk.Button(btn_frame, text=text, command=cmd, bg=color, fg="white",
+                            font=("Arial", 10, "bold"), padx=10, pady=2, relief="raised", bd=2)
+            btn.pack(side="left", padx=10)
 
         self.load_data()
+
+    # ----- Refresh method with message -----
+    def refresh_data(self):
+        self.load_data()
+        messagebox.showinfo("Refresh", "Data refreshed successfully!")
 
     # ----- Helper methods to get combos -----
     def get_patient_names(self):
@@ -208,6 +214,10 @@ class ManageBilling:
         update_win.resizable(False, False)
         update_win.grab_set()
 
+        # Heading
+        heading = ttk.Label(update_win, text="Update Billing", font=("Arial", 14, "bold"))
+        heading.pack(pady=(10, 0))
+
         fields_frame = ttk.LabelFrame(update_win, text="Billing Details", padding="10")
         fields_frame.pack(fill="both", expand=True, padx=10, pady=10)
 
@@ -222,23 +232,22 @@ class ManageBilling:
         patient_names = [p[1] for p in patients]
         patient_var = tk.StringVar(value=record['patient_name'])
         patient_combo = ttk.Combobox(fields_frame, textvariable=patient_var,
-                                     values=patient_names, width=22)
+                                     values=patient_names, width=22, state="readonly")
         patient_combo.grid(row=1, column=1, pady=5)
 
         # Row 2: Appointment
         ttk.Label(fields_frame, text="Appointment:").grid(row=2, column=0, sticky="e", pady=5, padx=5)
         appt_display_list = [a[1] for a in appointments]
-        # Find current appointment display string: we need to find the display that matches the appointment_id
         current_appt_display = None
         for appt_id, display in appointments:
             if appt_id == record['appointment_id']:
                 current_appt_display = display
                 break
         if current_appt_display is None:
-            current_appt_display = ""  # fallback
+            current_appt_display = ""
         appt_var = tk.StringVar(value=current_appt_display)
         appt_combo = ttk.Combobox(fields_frame, textvariable=appt_var,
-                                  values=appt_display_list, width=22)
+                                  values=appt_display_list, width=22, state="readonly")
         appt_combo.grid(row=2, column=1, pady=5)
 
         # Row 3: Total Amount
@@ -257,15 +266,14 @@ class ManageBilling:
         ttk.Label(fields_frame, text="Payment Status:").grid(row=5, column=0, sticky="e", pady=5, padx=5)
         status_var = tk.StringVar(value=record['payment_status'])
         status_combo = ttk.Combobox(fields_frame, textvariable=status_var,
-                                    values=["Paid", "Unpaid", "Partial"], width=22)
+                                    values=["Paid", "Unpaid", "Partial"], width=22, state="readonly")
         status_combo.grid(row=5, column=1, pady=5)
 
-        # Buttons
+        # ----- Colored Buttons for update window -----
         btn_frame = ttk.Frame(update_win)
         btn_frame.pack(pady=10)
 
         def save_changes():
-            # Gather data
             patient_name = patient_var.get().strip()
             appt_display = appt_var.get().strip()
             total_str = total_var.get().strip()
@@ -283,7 +291,6 @@ class ManageBilling:
                 messagebox.showwarning("Warning", "Amounts must be numbers.")
                 return
 
-            # Find patient_id and appointment_id from selections
             patient_id = None
             for pid, pname in patients:
                 if pname == patient_name:
@@ -302,7 +309,6 @@ class ManageBilling:
                 messagebox.showerror("Error", "Selected appointment not found.")
                 return
 
-            # Update DB
             conn = None
             cursor = None
             try:
@@ -314,7 +320,7 @@ class ManageBilling:
                 conn.commit()
                 messagebox.showinfo("Success", "Billing record updated successfully.")
                 update_win.destroy()
-                self.load_data()  # Refresh main tree
+                self.load_data()
             except Exception as e:
                 messagebox.showerror("Database Error", str(e))
             finally:
@@ -323,10 +329,14 @@ class ManageBilling:
                 if conn:
                     conn.close()
 
-        save_btn = ttk.Button(btn_frame, text="Save", command=save_changes)
+        save_btn = tk.Button(btn_frame, text="Save", command=save_changes,
+                             bg="#28a745", fg="white", font=("Arial", 10, "bold"),
+                             padx=10, pady=2, relief="raised", bd=2)
         save_btn.pack(side="left", padx=10)
 
-        cancel_btn = ttk.Button(btn_frame, text="Cancel", command=update_win.destroy)
+        cancel_btn = tk.Button(btn_frame, text="Cancel", command=update_win.destroy,
+                               bg="#6c757d", fg="white", font=("Arial", 10, "bold"),
+                               padx=10, pady=2, relief="raised", bd=2)
         cancel_btn.pack(side="left", padx=10)
 
     # ----- Delete: Confirm then delete -----

@@ -6,7 +6,7 @@ class AdminDashboard:
     def __init__(self, root):
         self.root = root
         self.root.title("Admin Dashboard - Hospital Management")
-        self.root.geometry("900x600")
+        self.root.state("zoomed")
         self.root.resizable(False, False)
 
         # Menu Bar

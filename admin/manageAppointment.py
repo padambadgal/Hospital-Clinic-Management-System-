@@ -257,7 +257,7 @@ class ManageAppointment:
         ttk.Label(fields_frame, text="Status:").grid(row=5, column=0, sticky="e", pady=5, padx=5)
         status_var = tk.StringVar(value=record['status'])
         status_combo = ttk.Combobox(fields_frame, textvariable=status_var,
-                                    values=["Scheduled", "Completed", "Cancelled"],
+                                    values=["Pending", "Completed", "Cancelled"],
                                     width=22, state="readonly")
         status_combo.grid(row=5, column=1, pady=5)
 

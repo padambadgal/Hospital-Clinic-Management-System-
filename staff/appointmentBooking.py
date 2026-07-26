@@ -42,7 +42,7 @@ class AddAppointment:
         self.time_entry.grid(row=3, column=1, pady=5)
 
         ttk.Label(form, text="Status:").grid(row=4, column=0, sticky="e", pady=5, padx=5)
-        self.status_combo = ttk.Combobox(form, values=["Pending","Checked In" "Completed", "Cancelled"], width=28, state="readonly")
+        self.status_combo = ttk.Combobox(form, values=["Pending","Checked In","Completed", "Cancelled"], width=28, state="readonly")
         self.status_combo.grid(row=4, column=1, pady=5)
         self.status_combo.current(0)
 

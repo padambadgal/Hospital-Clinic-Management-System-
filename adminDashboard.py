@@ -60,6 +60,10 @@ class AdminDashboard:
         menubar.add_cascade(label="Reports", menu=reports_menu)
         reports_menu.add_command(label="Reports", command=self.open_reports)
 
+        # ----- Logout (after Reports) -----
+        menubar.add_separator()          # optional visual separator
+        menubar.add_command(label="Logout", command=self.logout)
+
         # Main content frame
         content = ttk.LabelFrame(self.root, text="Welcome to Hospital Management System", padding="20")
         content.pack(fill="both", expand=True, padx=20, pady=10)
@@ -67,7 +71,7 @@ class AdminDashboard:
         ttk.Label(content, text="Admin Dashboard", font=("Arial", 18)).pack(pady=20)
         ttk.Label(content, text="Use the menu to access different modules.", font=("Arial", 12)).pack(pady=10)
 
-    # Methods to open each window
+    # ----- Methods to open each window -----
     def open_add_admin(self):
         from admin.addAdmin import AddAdmin
         win = tk.Toplevel(self.root)
@@ -142,6 +146,16 @@ class AdminDashboard:
         from admin.reports import Reports
         win = tk.Toplevel(self.root)
         app = Reports(win)
+
+    # ----- Logout method -----
+    def logout(self):
+        if messagebox.askyesno("Logout", "Are you sure you want to logout?"):
+            self.root.destroy()          # close dashboard
+            # Open the login window again
+            from adminLogin import AdminLogin
+            login_root = tk.Tk()
+            app = AdminLogin(login_root)
+            login_root.mainloop()
 
 
 if __name__ == "__main__":

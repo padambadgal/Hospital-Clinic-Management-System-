@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import ttk, Menu
+from tkinter import ttk, Menu,messagebox
 
 class StaffDashboard:
     def __init__(self, root):
@@ -36,8 +36,8 @@ class StaffDashboard:
         prescription_menu.add_command(label="Write Prescription", command=self.open_prescription)
 
         # ---- Close/Exit ----
-        # You could add a File menu with Exit, but we keep it simple
-        menubar.add_command(label="Exit", command=self.root.destroy)
+        menubar.add_separator()  # optional visual separator
+        menubar.add_command(label="Logout", command=self.logout)
 
         # Main content area (welcome message)
         content = ttk.LabelFrame(self.root, text="Staff Dashboard", padding="20")
@@ -71,6 +71,16 @@ class StaffDashboard:
         from staff.prescription import Prescription
         win = tk.Toplevel(self.root)
         app = Prescription(win)
+
+
+    def logout(self):
+        if messagebox.askyesno("Logout", "Are you sure you want to logout?"):
+            self.root.destroy()          # close dashboard
+            # Open the login window again
+            from adminLogin import AdminLogin
+            login_root = tk.Tk()
+            app = AdminLogin(login_root)
+            login_root.mainloop()
 
 
 if __name__ == "__main__":

@@ -6,13 +6,11 @@
   <component name="ChangeListManager">
     <list default="true" id="f2f2e7af-2077-4a9a-9524-a32a15628e8c" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/admin/manageAdmin.py" beforeDir="false" afterPath="$PROJECT_DIR$/admin/manageAdmin.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/admin/manageAppointment.py" beforeDir="false" afterPath="$PROJECT_DIR$/admin/manageAppointment.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/admin/manageBilling.py" beforeDir="false" afterPath="$PROJECT_DIR$/admin/manageBilling.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/admin/manageDoctor.py" beforeDir="false" afterPath="$PROJECT_DIR$/admin/manageDoctor.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/admin/manageMedicine.py" beforeDir="false" afterPath="$PROJECT_DIR$/admin/manageMedicine.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/admin/managePatient.py" beforeDir="false" afterPath="$PROJECT_DIR$/admin/managePatient.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/admin/manageStaff.py" beforeDir="false" afterPath="$PROJECT_DIR$/admin/manageStaff.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/adminDashboard.py" beforeDir="false" afterPath="$PROJECT_DIR$/adminDashboard.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/staff/appointmentBooking.py" beforeDir="false" afterPath="$PROJECT_DIR$/staff/appointmentBooking.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/staff/patientRegistration.py" beforeDir="false" afterPath="$PROJECT_DIR$/staff/patientRegistration.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/staffDashboard.py" beforeDir="false" afterPath="$PROJECT_DIR$/staffDashboard.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,23 +29,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000000236495" />
-      <entry key="S2" value="1.0039818615514524" />
-      <entry key="S5" value="1.229783848067067" />
-      <entry key="S10" value="2.0810473636188345" />
-      <entry key="S30" value="5.2332410313779665" />
-      <entry key="S60" value="7.915677775409093" />
-      <entry key="M2" value="10.547880625126139" />
-      <entry key="M5" value="13.89968287478524" />
-      <entry key="M10" value="16.211849240106275" />
-      <entry key="M15" value="17.442939886331203" />
-      <entry key="M30" value="19.279028541271924" />
-      <entry key="H1" value="21.284504029872288" />
-      <entry key="H2" value="24.226776480343084" />
-      <entry key="H4" value="27.975232880672305" />
-      <entry key="D1" value="41.163264687504366" />
-      <entry key="W1" value="47.641980741895864" />
+      <entry key="MS100" value="1.0000000009776249" />
+      <entry key="MS500" value="1.0157773640249481" />
+      <entry key="S2" value="1.3544172970269024" />
+      <entry key="S5" value="1.6680568313284307" />
+      <entry key="S10" value="1.9001813693711247" />
+      <entry key="S30" value="2.3774436529340397" />
+      <entry key="S60" value="2.663368232865261" />
+      <entry key="M2" value="3.4093903394120226" />
+      <entry key="M5" value="7.547531336080319" />
+      <entry key="M10" value="12.752462497573529" />
+      <entry key="M15" value="15.819645328432541" />
+      <entry key="M30" value="20.27557226766746" />
+      <entry key="H1" value="23.977910874753558" />
+      <entry key="H2" value="27.892217532464244" />
+      <entry key="H4" value="32.20164368813876" />
+      <entry key="D1" value="45.97506000867774" />
+      <entry key="W1" value="52.61097536235537" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -55,37 +53,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="3.9223956733931446E-126" />
-      <entry key="S60" value="2.2596647033271256E-63" />
-      <entry key="M2" value="6.163029488196892E-32" />
-      <entry key="M5" value="4.850441734735165E-13" />
-      <entry key="M10" value="9.806886978402183E-7" />
-      <entry key="M15" value="1.2424472117266615E-4" />
-      <entry key="M30" value="0.015755921733343337" />
-      <entry key="H1" value="0.1774942635935814" />
-      <entry key="H2" value="0.5957910981486216" />
-      <entry key="H4" value="1.0915879063811174" />
-      <entry key="D1" value="1.8080106835219183" />
-      <entry key="W1" value="1.9713725195426852" />
+      <entry key="S30" value="1.240030451854828E-131" />
+      <entry key="S60" value="4.017764493848719E-66" />
+      <entry key="M2" value="2.598749884315766E-33" />
+      <entry key="M5" value="1.367002746013044E-13" />
+      <entry key="M10" value="5.206252384598217E-7" />
+      <entry key="M15" value="8.145929443360392E-5" />
+      <entry key="M30" value="0.012757781622211624" />
+      <entry key="H1" value="0.1597165778677675" />
+      <entry key="H2" value="0.5651670673872673" />
+      <entry key="H4" value="1.063163685914571" />
+      <entry key="D1" value="1.8000776050283045" />
+      <entry key="W1" value="1.9701344941722079" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.5987393523094643" />
-      <entry key="MS500" value="0.9025007274851613" />
-      <entry key="S2" value="0.9786061091508866" />
-      <entry key="S5" value="1.2175537708877224" />
-      <entry key="S10" value="2.0705954931759387" />
-      <entry key="S30" value="5.2227503131482775" />
-      <entry key="S60" value="7.904391265755662" />
-      <entry key="M2" value="10.537400205254727" />
-      <entry key="M5" value="13.891971339167545" />
-      <entry key="M10" value="16.206746627589872" />
-      <entry key="M15" value="17.439284006244833" />
-      <entry key="M30" value="19.2926519438357" />
-      <entry key="H1" value="21.460774957973296" />
-      <entry key="H2" value="24.82181474508852" />
-      <entry key="H4" value="29.06634773497988" />
-      <entry key="D1" value="42.97113449254162" />
-      <entry key="W1" value="49.613328648610036" />
+      <entry key="MS100" value="0.5069797399520243" />
+      <entry key="MS500" value="0.8819045518619176" />
+      <entry key="S2" value="1.2740773677331576" />
+      <entry key="S5" value="1.6179981657193467" />
+      <entry key="S10" value="1.8702062234110788" />
+      <entry key="S30" value="2.365645171015606" />
+      <entry key="S60" value="2.6570659085568415" />
+      <entry key="M2" value="3.4054182396155" />
+      <entry key="M5" value="7.5432895013000625" />
+      <entry key="M10" value="12.748394719978869" />
+      <entry key="M15" value="15.816235231374325" />
+      <entry key="M30" value="20.286030847915345" />
+      <entry key="H1" value="24.136221203149823" />
+      <entry key="H2" value="28.45651255426064" />
+      <entry key="H4" value="33.26426633780495" />
+      <entry key="D1" value="47.77498377795602" />
+      <entry key="W1" value="54.581083315057974" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -159,7 +157,7 @@
       <option name="presentableId" value="Default" />
       <updated>1785002600018</updated>
       <workItem from="1785002601154" duration="21640000" />
-      <workItem from="1785085172921" duration="350000" />
+      <workItem from="1785085172921" duration="2091000" />
     </task>
     <servers />
   </component>
@@ -168,24 +166,24 @@
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$manageMedicine.coverage" NAME="manageMedicine Coverage Results" MODIFIED="1785056605313" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
-    <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$addAdmin.coverage" NAME="addAdmin Coverage Results" MODIFIED="1785055918745" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
     <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$managePatient.coverage" NAME="managePatient Coverage Results" MODIFIED="1785056689198" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
-    <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$patientRegistration.coverage" NAME="patientRegistration Coverage Results" MODIFIED="1785058367022" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/staff" />
+    <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$addAdmin.coverage" NAME="addAdmin Coverage Results" MODIFIED="1785055918745" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
+    <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$patientRegistration.coverage" NAME="patientRegistration Coverage Results" MODIFIED="1785086688731" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/staff" />
     <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$connection.coverage" NAME="connection Coverage Results" MODIFIED="1785003608389" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$main.coverage" NAME="main Coverage Results" MODIFIED="1785070455177" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$appointmentBooking.coverage" NAME="appointmentBooking Coverage Results" MODIFIED="1785068462568" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/staff" />
+    <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$main.coverage" NAME="main Coverage Results" MODIFIED="1785086325856" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$manageAdmin.coverage" NAME="manageAdmin Coverage Results" MODIFIED="1785071151751" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
+    <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$appointmentBooking.coverage" NAME="appointmentBooking Coverage Results" MODIFIED="1785086720750" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/staff" />
     <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$patientCheckin.coverage" NAME="patientCheckin Coverage Results" MODIFIED="1785068393081" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/staff" />
     <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$manageBilling.coverage" NAME="manageBilling Coverage Results" MODIFIED="1785056493224" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
-    <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$adminDashboard.coverage" NAME="adminDashboard Coverage Results" MODIFIED="1785071436570" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$staffDashboard.coverage" NAME="staffDashboard Coverage Results" MODIFIED="1785057987951" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$adminDashboard.coverage" NAME="adminDashboard Coverage Results" MODIFIED="1785086869104" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$staffDashboard.coverage" NAME="staffDashboard Coverage Results" MODIFIED="1785087164429" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$addAppointment.coverage" NAME="addAppointment Coverage Results" MODIFIED="1785057156496" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
     <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$addMedicine.coverage" NAME="addMedicine Coverage Results" MODIFIED="1785056041813" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
     <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$prescription.coverage" NAME="prescription Coverage Results" MODIFIED="1785058099484" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/staff" />
     <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$addBilling.coverage" NAME="addBilling Coverage Results" MODIFIED="1785055924951" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
     <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$addPatient.coverage" NAME="addPatient Coverage Results" MODIFIED="1785056659730" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
     <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$manageStaff.coverage" NAME="manageStaff Coverage Results" MODIFIED="1785056721060" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
-    <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$manageAppointment.coverage" NAME="manageAppointment Coverage Results" MODIFIED="1785056411368" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
+    <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$manageAppointment.coverage" NAME="manageAppointment Coverage Results" MODIFIED="1785086804095" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
     <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$manageDoctor.coverage" NAME="manageDoctor Coverage Results" MODIFIED="1785056573495" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
     <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$addDoctor.coverage" NAME="addDoctor Coverage Results" MODIFIED="1785056009063" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/admin" />
     <SUITE FILE_PATH="coverage/Hospital_Management_System___Project$adminLogin.coverage" NAME="adminLogin Coverage Results" MODIFIED="1785070446972" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />

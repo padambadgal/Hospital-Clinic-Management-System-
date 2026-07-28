@@ -130,7 +130,7 @@ class AddAppointment:
                        VALUES (%s, %s, %s, %s, %s)"""
             cursor.execute(query, (patient_id, doctor_id, date, time, status))
             conn.commit()
-            messagebox.showinfo("Success", "Appointment Added Successfully")
+            messagebox.showinfo("Success", "Appointment Booking Successfully")
             self.clear_fields()
         except Exception as e:
             messagebox.showerror("Database Error", str(e))

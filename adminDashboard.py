@@ -9,7 +9,21 @@ class AdminDashboard:
         self.root.state("zoomed")
         self.root.resizable(False, False)
 
-        # Menu Bar
+        # ----- Custom Colors -----
+        self.primary_color = "#2c3e50"      # dark blue-gray
+        self.secondary_color = "#3498db"     # bright blue
+        self.accent_color = "#ecf0f1"        # light gray
+        self.card_bg = "#ffffff"             # white
+
+        # ----- Configure ttk Styles -----
+        style = ttk.Style()
+        style.theme_use("clam")
+        style.configure("Header.TLabel", font=("Segoe UI", 20, "bold"), foreground="white", background=self.primary_color)
+        style.configure("SubHeader.TLabel", font=("Segoe UI", 12), foreground="white", background=self.primary_color)
+        style.configure("Card.TLabel", font=("Segoe UI", 10), foreground="#2c3e50")
+        style.configure("Card.TButton", font=("Segoe UI", 10, "bold"), padding=6)
+
+        # ----- Menu Bar (unchanged) -----
         menubar = Menu(self.root)
         self.root.config(menu=menubar)
 
@@ -60,18 +74,92 @@ class AdminDashboard:
         menubar.add_cascade(label="Reports", menu=reports_menu)
         reports_menu.add_command(label="Reports", command=self.open_reports)
 
-        # ----- Logout (after Reports) -----
-        menubar.add_separator()          # optional visual separator
+        menubar.add_separator()
         menubar.add_command(label="Logout", command=self.logout)
 
-        # Main content frame
-        content = ttk.LabelFrame(self.root, text="Welcome to Hospital Management System", padding="20")
-        content.pack(fill="both", expand=True, padx=20, pady=10)
+        # ----- Header -----
+        self.header_frame = tk.Frame(self.root, bg=self.primary_color, height=80)
+        self.header_frame.pack(fill="x", side="top")
 
-        ttk.Label(content, text="Admin Dashboard", font=("Arial", 18)).pack(pady=20)
-        ttk.Label(content, text="Use the menu to access different modules.", font=("Arial", 12)).pack(pady=10)
+        # Hospital name / title
+        title = ttk.Label(self.header_frame, text="🏥 Hospital Management System", style="Header.TLabel")
+        title.place(x=20, y=15)
 
-    # ----- Methods to open each window -----
+        subtitle = ttk.Label(self.header_frame, text="Admin Dashboard", style="SubHeader.TLabel")
+        subtitle.place(x=20, y=48)
+
+        # Optional: logout button in header (if you want quick access)
+        logout_btn = tk.Button(self.header_frame, text="Logout", command=self.logout,
+                               bg="#e74c3c", fg="white", font=("Segoe UI", 10, "bold"),
+                               padx=15, pady=5, relief="raised", bd=2)
+        logout_btn.place(relx=0.95, rely=0.5, anchor="center")
+
+        # ----- Main Content (with background) -----
+        self.content_frame = tk.Frame(self.root, bg=self.accent_color)
+        self.content_frame.pack(fill="both", expand=True)
+
+        # Welcome message
+        welcome = ttk.Label(self.content_frame, text="Welcome, Admin!", font=("Segoe UI", 24, "bold"),
+                            foreground=self.primary_color, background=self.accent_color)
+        welcome.pack(pady=(30, 10))
+
+        info = ttk.Label(self.content_frame, text="Use the menu above or click a card below to get started.",
+                         font=("Segoe UI", 12), foreground="#7f8c8d", background=self.accent_color)
+        info.pack(pady=(0, 30))
+
+        # ----- Quick Action Cards (Grid) -----
+        card_frame = tk.Frame(self.content_frame, bg=self.accent_color)
+        card_frame.pack(expand=True)
+
+        # Define cards: (label, emoji, command)
+        cards = [
+            ("Add Patient", "👤", self.open_add_patient, "#2ecc71"),
+            ("Manage Patient", "📋", self.open_manage_patient, "#27ae60"),
+            ("Add Doctor", "👨‍⚕️", self.open_add_doctor, "#3498db"),
+            ("Manage Doctor", "📊", self.open_manage_doctor, "#2980b9"),
+            ("Add Appointment", "📅", self.open_add_appointment, "#f39c12"),
+            ("Manage Appointment", "🗓️", self.open_manage_appointment, "#e67e22"),
+            ("Add Billing", "💰", self.open_add_billing, "#9b59b6"),
+            ("Manage Billing", "💳", self.open_manage_billing, "#8e44ad"),
+        ]
+
+        row, col = 0, 0
+        for label, emoji, cmd, color in cards:
+            self.create_card(card_frame, emoji, label, cmd, color, row, col)
+            col += 1
+            if col > 3:   # 4 columns
+                col = 0
+                row += 1
+
+    def create_card(self, parent, emoji, label, command, color, row, col):
+        """Create a single action card with an emoji icon and colored background."""
+        card = tk.Frame(parent, bg="white", relief="raised", bd=2, padx=20, pady=15)
+        card.grid(row=row, column=col, padx=15, pady=15, sticky="nsew")
+
+        # Emoji icon
+        icon = tk.Label(card, text=emoji, font=("Segoe UI", 32), bg="white")
+        icon.pack(pady=(0, 5))
+
+        # Label
+        lbl = tk.Label(card, text=label, font=("Segoe UI", 11, "bold"), bg="white", fg=self.primary_color)
+        lbl.pack()
+
+        # Button inside card (colored)
+        btn = tk.Button(card, text="Open", command=command,
+                        bg=color, fg="white", font=("Segoe UI", 9, "bold"),
+                        padx=15, pady=3, relief="raised", bd=2)
+        btn.pack(pady=(8, 0))
+
+        # Hover effect (optional) – simple color change on enter/leave
+        def on_enter(e):
+            btn.config(bg="#2c3e50")
+        def on_leave(e):
+            btn.config(bg=color)
+
+        btn.bind("<Enter>", on_enter)
+        btn.bind("<Leave>", on_leave)
+
+    # ----- All open_* methods remain unchanged -----
     def open_add_admin(self):
         from admin.addAdmin import AddAdmin
         win = tk.Toplevel(self.root)
@@ -147,11 +235,9 @@ class AdminDashboard:
         win = tk.Toplevel(self.root)
         app = Reports(win)
 
-    # ----- Logout method -----
     def logout(self):
         if messagebox.askyesno("Logout", "Are you sure you want to logout?"):
-            self.root.destroy()          # close dashboard
-            # Open the login window again
+            self.root.destroy()
             from adminLogin import AdminLogin
             login_root = tk.Tk()
             app = AdminLogin(login_root)

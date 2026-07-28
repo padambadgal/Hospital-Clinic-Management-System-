@@ -9,7 +9,7 @@ class AddBilling:
         self.root.title("Create Billing")
         self.root.resizable(False, False)
 
-        window_width, window_height = 500, 480
+        window_width, window_height = 500, 520   # slightly taller for note
         self.center_window(window_width, window_height)
 
         main_frame = ttk.Frame(self.root, padding="0")
@@ -49,34 +49,40 @@ class AddBilling:
         self.appointment_combo.grid(row=1, column=1, pady=5)
         self.appointment_combo.bind("<<ComboboxSelected>>", self.set_total_amount)
 
+        # Hint: only completed appointments shown
+        note = ttk.Label(form, text="(Only completed appointments are listed)",
+                         font=("Arial", 8), foreground="#7f8c8d")
+        note.grid(row=2, column=1, sticky="w", pady=(0, 5))
+
         # Total Amount (auto-filled)
-        ttk.Label(form, text="Total Amount:").grid(row=2, column=0, sticky="e", pady=5, padx=5)
+        ttk.Label(form, text="Total Amount:").grid(row=3, column=0, sticky="e", pady=5, padx=5)
         self.total_entry = ttk.Entry(form, width=30, state="readonly")
-        self.total_entry.grid(row=2, column=1, pady=5)
+        self.total_entry.grid(row=3, column=1, pady=5)
 
         # Paid Amount (user enters)
-        ttk.Label(form, text="Paid Amount:").grid(row=3, column=0, sticky="e", pady=5, padx=5)
+        ttk.Label(form, text="Paid Amount:").grid(row=4, column=0, sticky="e", pady=5, padx=5)
         self.paid_entry = ttk.Entry(form, width=30)
-        self.paid_entry.grid(row=3, column=1, pady=5)
+        self.paid_entry.grid(row=4, column=1, pady=5)
         self.paid_entry.bind("<KeyRelease>", self.update_payment_status)
 
         # Payment Status (auto-updated)
-        ttk.Label(form, text="Payment Status:").grid(row=4, column=0, sticky="e", pady=5, padx=5)
+        ttk.Label(form, text="Payment Status:").grid(row=5, column=0, sticky="e", pady=5, padx=5)
         self.status_combo = ttk.Combobox(
             form,
             values=["Paid", "Partial", "Unpaid"],
             width=28,
             state="readonly"
         )
-        self.status_combo.grid(row=4, column=1, pady=5)
+        self.status_combo.grid(row=5, column=1, pady=5)
         self.status_combo.current(2)  # Default: Unpaid
 
         # Store selected appointment data for later use
         self.selected_appointment = None
+        self.appointment_data = {}
 
         # Buttons
         btn_frame = ttk.Frame(form)
-        btn_frame.grid(row=5, column=0, columnspan=2, pady=20)
+        btn_frame.grid(row=6, column=0, columnspan=2, pady=20)
         for text, cmd, color in [
             ("Create Billing", self.save_billing, "#28a745"),
             ("Clear", self.clear_fields, "#007bff"),
@@ -113,7 +119,7 @@ class AddBilling:
                 conn.close()
 
     def get_appointments_for_patient(self, patient_id):
-        """Fetch appointments for a given patient with doctor and fee info."""
+        """Fetch ONLY completed appointments for a given patient with doctor and fee info."""
         conn = None
         cursor = None
         try:
@@ -124,7 +130,7 @@ class AddBilling:
                        d.id as doctor_id, d.name as doctor_name, d.consultation_fee
                 FROM Appointment a
                 JOIN Doctor d ON a.doctor_id = d.id
-                WHERE a.patient_id = %s AND a.status IN ('Scheduled', 'Completed')
+                WHERE a.patient_id = %s AND a.status = 'Completed'
                 ORDER BY a.appointment_date DESC
             """
             cursor.execute(query, (patient_id,))
@@ -137,16 +143,14 @@ class AddBilling:
             if conn:
                 conn.close()
 
-    # ----- UI event handlers -----
+    # ----- UI event handlers (unchanged) -----
     def load_appointments(self, event=None):
-        """Populate appointment dropdown with only this patient's appointments."""
         patient_name = self.patient_combo.get().strip()
         if not patient_name:
             self.appointment_combo['values'] = []
             self.appointment_combo.set("")
             return
 
-        # Find patient id
         patient_id = None
         for p in self.patients:
             if p['name'] == patient_name:
@@ -157,14 +161,12 @@ class AddBilling:
             self.appointment_combo.set("")
             return
 
-        # Fetch appointments
         appointments = self.get_appointments_for_patient(patient_id)
         if not appointments:
-            self.appointment_combo['values'] = ["No appointments found"]
-            self.appointment_combo.set("No appointments found")
+            self.appointment_combo['values'] = ["No completed appointments"]
+            self.appointment_combo.set("No completed appointments")
             return
 
-        # Store full appointment data in a dict for later retrieval
         self.appointment_data = {}
         display_list = []
         for appt in appointments:
@@ -175,12 +177,11 @@ class AddBilling:
         self.appointment_combo['values'] = display_list
         if display_list:
             self.appointment_combo.set(display_list[0])
-            self.set_total_amount()  # auto‑fill first appointment
+            self.set_total_amount()
 
     def set_total_amount(self, event=None):
-        """Auto‑fill total amount with doctor's consultation fee."""
         selection = self.appointment_combo.get().strip()
-        if not selection or selection == "No appointments found":
+        if not selection or selection == "No completed appointments":
             self.total_entry.config(state="normal")
             self.total_entry.delete(0, tk.END)
             self.total_entry.config(state="readonly")
@@ -194,10 +195,9 @@ class AddBilling:
             self.total_entry.delete(0, tk.END)
             self.total_entry.insert(0, f"{fee:.2f}")
             self.total_entry.config(state="readonly")
-            self.update_payment_status()  # update status based on paid amount
+            self.update_payment_status()
 
     def update_payment_status(self, event=None):
-        """Auto‑set payment status based on total and paid amounts."""
         total_str = self.total_entry.get().strip()
         paid_str = self.paid_entry.get().strip()
         if not total_str or not paid_str:
@@ -218,7 +218,7 @@ class AddBilling:
         else:
             self.status_combo.set("Partial")
 
-    # ----- Save billing record -----
+    # ----- Save billing record (unchanged) -----
     def save_billing(self):
         patient_name = self.patient_combo.get().strip()
         appt_display = self.appointment_combo.get().strip()
@@ -229,8 +229,8 @@ class AddBilling:
         if not patient_name:
             messagebox.showwarning("Warning", "Please select a patient")
             return
-        if not appt_display or appt_display == "No appointments found":
-            messagebox.showwarning("Warning", "Please select a valid appointment")
+        if not appt_display or appt_display == "No completed appointments":
+            messagebox.showwarning("Warning", "Please select a valid completed appointment")
             return
         if not total_str or not paid_str:
             messagebox.showwarning("Warning", "Please fill all amount fields")
@@ -243,7 +243,6 @@ class AddBilling:
             messagebox.showwarning("Warning", "Amounts must be numbers")
             return
 
-        # Get patient id
         patient_id = None
         for p in self.patients:
             if p['name'] == patient_name:
@@ -253,14 +252,12 @@ class AddBilling:
             messagebox.showerror("Error", "Patient not found")
             return
 
-        # Get appointment id from stored data
         appt = self.appointment_data.get(appt_display)
         if not appt:
             messagebox.showerror("Error", "Appointment not found")
             return
         appt_id = appt['id']
 
-        # Insert into Billing
         conn = None
         cursor = None
         try:
@@ -270,7 +267,7 @@ class AddBilling:
                        VALUES (%s, %s, %s, %s, %s)"""
             cursor.execute(query, (patient_id, appt_id, total, paid, payment_status))
             conn.commit()
-            messagebox.showinfo("Success", "Billing record added successfully.")
+            messagebox.showinfo("Success", "Billing record created successfully.")
             self.clear_fields()
         except Exception as e:
             messagebox.showerror("Database Error", str(e))

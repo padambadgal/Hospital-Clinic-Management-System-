@@ -62,7 +62,7 @@ CREATE_TABLES = {
             doctor_id INT NOT NULL,
             appointment_date DATE NOT NULL,
             appointment_time TIME NOT NULL,
-            status VARCHAR(20) DEFAULT 'Scheduled',
+            status VARCHAR(20) DEFAULT 'Pending',
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (patient_id) REFERENCES Patient(id) ON DELETE CASCADE,
             FOREIGN KEY (doctor_id) REFERENCES Doctor(id) ON DELETE CASCADE
@@ -126,10 +126,10 @@ SAMPLE_DATA = {
         ("Ravi Desai", 40, "Male", "9876543230", "202 Garden Lane, Bangalore", "O-", "Thyroid", "Active")
     ],
     "Appointment": [
-        (1, 1, "2026-07-26", "09:30:00", "Scheduled"),
+        (1, 1, "2026-07-26", "09:30:00", "Pending"),
         (2, 2, "2026-07-26", "10:45:00", "Completed"),
-        (3, 3, "2026-07-26", "11:15:00", "Scheduled"),
-        (4, 4, "2026-07-27", "14:00:00", "Scheduled"),
+        (3, 3, "2026-07-26", "11:15:00", "Pending"),
+        (4, 4, "2026-07-27", "14:00:00", "Pending"),
         (5, 5, "2026-07-27", "15:30:00", "Cancelled")
     ],
     "Billing": [

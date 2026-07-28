@@ -104,7 +104,7 @@ class AddPatient:
                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)"""
             cursor.execute(query, (name, age, gender, phone, address, blood_group, medical_history, status))
             conn.commit()
-            messagebox.showinfo("Success", "Patient Added Successfully")
+            messagebox.showinfo("Success", "Patient Registration Successfully")
             self.clear_fields()
         except Exception as e:
             messagebox.showerror("Database Error", str(e))

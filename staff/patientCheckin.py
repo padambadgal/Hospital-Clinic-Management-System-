@@ -131,7 +131,7 @@ class PatientCheckin:
             cursor = conn.cursor()
             query = """SELECT id, appointment_date, appointment_time 
                        FROM Appointment 
-                       WHERE patient_id = %s AND status = 'Scheduled'"""
+                       WHERE patient_id = %s AND status = 'pending'"""
             cursor.execute(query, (patient_id,))
             rows = cursor.fetchall()
             # Format display: "ID - Date Time"
@@ -140,7 +140,7 @@ class PatientCheckin:
             if display:
                 self.appointment_combo.set(display[0])
             else:
-                self.appointment_combo.set("No scheduled appointments")
+                self.appointment_combo.set("No pending appointments")
         except Exception as e:
             messagebox.showerror("Database Error", str(e))
         finally:
@@ -157,8 +157,8 @@ class PatientCheckin:
         if not patient_name:
             messagebox.showwarning("Warning", "Please select a patient")
             return
-        if not appt_display or appt_display == "No scheduled appointments":
-            messagebox.showwarning("Warning", "Please select a scheduled appointment")
+        if not appt_display or appt_display == "No Pending appointments":
+            messagebox.showwarning("Warning", "Please select a Pending appointment")
             return
 
         # Extract appointment ID from display string
@@ -179,6 +179,7 @@ class PatientCheckin:
             conn.commit()
             messagebox.showinfo("Success", f"Patient {patient_name} checked in successfully for appointment {appt_id}.")
             self.clear_fields()
+
             # Reload appointments for the same patient (so the checked-in one disappears)
             self.load_appointments()
         except Exception as e:

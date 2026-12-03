@@ -48,7 +48,7 @@ class AdminLogin:
     # ----- login() remains unchanged -----
     def login(self):
         email = self.email_entry.get().strip()
-        password = self.pass_entry.get().strip()
+        password = self.pass_entry.get()
         if not email or not password:
             messagebox.showwarning("Warning", "Please enter email and password")
             return
@@ -70,22 +70,23 @@ class AdminLogin:
                 messagebox.showerror("Error", "Invalid Email or Password")
                 return
 
-            if admin['status'].lower() != 'active':
+            status = (admin.get('status') or '').strip().lower()
+            if status != 'active':
                 messagebox.showerror("Error", "Your account is inactive. Please contact administrator.")
                 return
 
-            role = admin['role']
+            role = (admin.get('role') or '').strip().lower()
             self.root.destroy()
 
-            if role.lower() == 'admin':
+            if role == 'admin':
                 root_dash = tk.Tk()
                 from adminDashboard import AdminDashboard
                 app = AdminDashboard(root_dash)
                 root_dash.mainloop()
-            elif role.lower() == 'receptionist':
+            elif role == 'receptionist':
                 root_dash = tk.Tk()
-                from staffDashboard import StaffDashboard
-                app = StaffDashboard(root_dash)
+                from ReceptionistDashboard import ReceptionistDashboard
+                app = ReceptionistDashboard(root_dash)
                 root_dash.mainloop()
             else:
                 messagebox.showerror("Error", "Unknown role. Please contact administrator.")

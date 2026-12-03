@@ -6,14 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="f2f2e7af-2077-4a9a-9524-a32a15628e8c" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/adminDashboard.py" beforeDir="false" afterPath="$PROJECT_DIR$/adminDashboard.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/staff/appointmentBooking.py" beforeDir="false" afterPath="$PROJECT_DIR$/staff/appointmentBooking.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/staff/billing.py" beforeDir="false" afterPath="$PROJECT_DIR$/staff/billing.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/staff/patientCheckin.py" beforeDir="false" afterPath="$PROJECT_DIR$/staff/patientCheckin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/staff/patientRegistration.py" beforeDir="false" afterPath="$PROJECT_DIR$/staff/patientRegistration.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/staff/prescription.py" beforeDir="false" afterPath="$PROJECT_DIR$/staff/prescription.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/staffDashboard.py" beforeDir="false" afterPath="$PROJECT_DIR$/staffDashboard.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test.py" beforeDir="false" afterPath="$PROJECT_DIR$/test.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -32,23 +24,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000004943" />
-      <entry key="MS500" value="1.003463350122571" />
-      <entry key="S2" value="1.2913912139439656" />
-      <entry key="S5" value="1.866422885996928" />
-      <entry key="S10" value="2.3001580098035768" />
-      <entry key="S30" value="2.7677934995329467" />
-      <entry key="S60" value="3.058596674594234" />
-      <entry key="M2" value="3.3753016015785904" />
-      <entry key="M5" value="3.6957711608232575" />
-      <entry key="M10" value="3.836950778485391" />
-      <entry key="M15" value="3.895924137581637" />
-      <entry key="M30" value="4.313146895095306" />
-      <entry key="H1" value="6.616271029589489" />
-      <entry key="H2" value="11.094061274417681" />
-      <entry key="H4" value="16.56419560528014" />
-      <entry key="D1" value="47.990342633809604" />
-      <entry key="W1" value="72.9463697938283" />
+      <entry key="MS100" value="1.0329323291074415" />
+      <entry key="MS500" value="2.069014601733265" />
+      <entry key="S2" value="4.96505758905478" />
+      <entry key="S5" value="6.6278013907338655" />
+      <entry key="S10" value="8.116476430545909" />
+      <entry key="S30" value="12.364462638248204" />
+      <entry key="S60" value="15.087472223495233" />
+      <entry key="M2" value="17.112000701347597" />
+      <entry key="M5" value="18.702372338831307" />
+      <entry key="M10" value="19.322879107684166" />
+      <entry key="M15" value="19.5488756669841" />
+      <entry key="M30" value="20.13169991120575" />
+      <entry key="H1" value="22.50673169701892" />
+      <entry key="H2" value="27.021182708006826" />
+      <entry key="H4" value="32.516711553727305" />
+      <entry key="D1" value="63.97187094204125" />
+      <entry key="W1" value="88.94253343506139" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -58,35 +50,35 @@
       <entry key="S10" value="0.0" />
       <entry key="S30" value="0.0" />
       <entry key="S60" value="0.0" />
-      <entry key="M2" value="3.205486733589256E-219" />
-      <entry key="M5" value="5.918629947781681E-88" />
-      <entry key="M10" value="3.425714120733467E-44" />
-      <entry key="M15" value="1.327673369325826E-29" />
-      <entry key="M30" value="5.150512719411598E-15" />
-      <entry key="H1" value="1.0148167955708394E-7" />
-      <entry key="H2" value="4.5050090974771195E-4" />
-      <entry key="H4" value="0.030016465140799455" />
-      <entry key="D1" value="0.9933092144905129" />
-      <entry key="W1" value="1.8097108670704833" />
+      <entry key="M2" value="2.517037605798923E-219" />
+      <entry key="M5" value="5.37303259816076E-88" />
+      <entry key="M10" value="3.264000840402397E-44" />
+      <entry key="M15" value="1.2855550347710142E-29" />
+      <entry key="M30" value="5.068158386731183E-15" />
+      <entry key="H1" value="1.0066708747514376E-7" />
+      <entry key="H2" value="4.486891843656708E-4" />
+      <entry key="H4" value="0.029956047530321498" />
+      <entry key="D1" value="0.9929757099593283" />
+      <entry key="W1" value="1.809624052838122" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.7955364837553146" />
-      <entry key="MS500" value="0.9585959826617301" />
-      <entry key="S2" value="1.2767554042190445" />
-      <entry key="S5" value="1.8578997106283959" />
-      <entry key="S10" value="2.2948791332107095" />
-      <entry key="S30" value="2.765666287569766" />
-      <entry key="S60" value="3.057418680513053" />
-      <entry key="M2" value="3.374650349482061" />
-      <entry key="M5" value="3.695485467926237" />
-      <entry key="M10" value="3.8368023048804836" />
-      <entry key="M15" value="3.895820801119469" />
-      <entry key="M30" value="4.313012630759938" />
-      <entry key="H1" value="6.615936409021497" />
-      <entry key="H2" value="11.094076974332925" />
-      <entry key="H4" value="16.593840227509506" />
-      <entry key="D1" value="48.9834703593731" />
-      <entry key="W1" value="74.75604085784727" />
+      <entry key="MS100" value="0.9132014059709287" />
+      <entry key="MS500" value="2.0163310784489252" />
+      <entry key="S2" value="4.921845676676886" />
+      <entry key="S5" value="6.603562454591527" />
+      <entry key="S10" value="8.101719466468381" />
+      <entry key="S30" value="12.356906689825095" />
+      <entry key="S60" value="15.082785994774015" />
+      <entry key="M2" value="17.109308169536686" />
+      <entry key="M5" value="18.70118304753238" />
+      <entry key="M10" value="19.322262217602834" />
+      <entry key="M15" value="19.548456264884194" />
+      <entry key="M30" value="20.131406907100654" />
+      <entry key="H1" value="22.50631901208408" />
+      <entry key="H2" value="27.021157892408645" />
+      <entry key="H4" value="32.54627626125767" />
+      <entry key="D1" value="64.96466184705963" />
+      <entry key="W1" value="90.75211720427015" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -113,7 +105,7 @@
     "Python.appointmentBooking.executor": "Run",
     "Python.billing.executor": "Run",
     "Python.connection.executor": "Run",
-    "Python.main.executor": "Run",
+    "Python.main.executor": "Debug",
     "Python.manageAdmin.executor": "Run",
     "Python.manageAppointment.executor": "Run",
     "Python.manageBilling.executor": "Run",
@@ -125,7 +117,7 @@
     "Python.patientRegistration.executor": "Run",
     "Python.prescription.executor": "Run",
     "Python.reports.executor": "Run",
-    "Python.staffDashboard.executor": "Run",
+    "Python.ReceptionistDashboard.executor": "Run",
     "Python.test.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
@@ -136,16 +128,206 @@
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "test",
     "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "C:/Work/Python Project/Hospital-Management-System - Project",
+    "last_opened_file_path": "C:/Work/Python Project/Hospital-Management-System",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "com.intellij.pycharm.community.ide.impl.configuration.PythonContentEntriesConfigurable",
     "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RunManager">
+    <configuration default="true" type="DjangoTestsConfigurationType">
+      <module name="Hospital-Management-System" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="TARGET" value="" />
+      <option name="SETTINGS_FILE" value="" />
+      <option name="CUSTOM_SETTINGS" value="false" />
+      <option name="USE_OPTIONS" value="false" />
+      <option name="OPTIONS" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="Python.Celery" factoryName="Python.Celery.App">
+      <module name="Hospital-Management-System" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="Python.Celery" factoryName="Python.Celery.Task">
+      <module name="Hospital-Management-System" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="Python.FlaskServer">
+      <module name="Hospital-Management-System" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="launchJavascriptDebuger" value="false" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="PythonConfigurationType" factoryName="Python">
+      <module name="Hospital-Management-System" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="Tox" factoryName="Tox">
+      <module name="Hospital-Management-System" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="docs" factoryName="Docutils task">
+      <module name="Hospital-Management-System" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <option name="RUN_TOOL" value="" />
+      <option name="docutils_input_file" value="" />
+      <option name="docutils_output_file" value="" />
+      <option name="docutils_params" value="" />
+      <option name="docutils_task" value="" />
+      <option name="docutils_open_in_browser" value="false" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="docs" factoryName="Sphinx task">
+      <module name="Hospital-Management-System" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <option name="RUN_TOOL" value="" />
+      <option name="docutils_input_file" value="" />
+      <option name="docutils_output_file" value="" />
+      <option name="docutils_params" value="" />
+      <option name="docutils_task" value="" />
+      <option name="docutils_open_in_browser" value="false" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="tests" factoryName="Autodetect">
+      <module name="Hospital-Management-System" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;&quot;" />
+      <option name="_new_targetType" value="&quot;PATH&quot;" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="tests" factoryName="Doctests">
+      <module name="Hospital-Management-System" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="" />
+      <option name="CLASS_NAME" value="" />
+      <option name="METHOD_NAME" value="" />
+      <option name="FOLDER_NAME" value="" />
+      <option name="TEST_TYPE" value="TEST_SCRIPT" />
+      <option name="PATTERN" value="" />
+      <option name="USE_PATTERN" value="false" />
+      <method v="2" />
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -162,6 +344,7 @@
       <updated>1785002600018</updated>
       <workItem from="1785002601154" duration="21640000" />
       <workItem from="1785085172921" duration="12016000" />
+      <workItem from="1796322237008" duration="16000" />
     </task>
     <servers />
   </component>

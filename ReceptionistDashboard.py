@@ -2,10 +2,10 @@ import tkinter as tk
 from tkinter import ttk, Menu, messagebox
 
 
-class StaffDashboard:
+class ReceptionistDashboard:
     def __init__(self, root):
         self.root = root
-        self.root.title("Staff Dashboard - Hospital Management")
+        self.root.title("Receptionist Dashboard - Hospital Management")
         self.root.state("zoomed")
         self.root.resizable(False, False)
 
@@ -57,7 +57,7 @@ class StaffDashboard:
         title = ttk.Label(self.header_frame, text="🏥 Hospital Management System", style="Header.TLabel")
         title.place(x=20, y=15)
 
-        subtitle = ttk.Label(self.header_frame, text="Staff Dashboard", style="SubHeader.TLabel")
+        subtitle = ttk.Label(self.header_frame, text="Receptionist Dashboard", style="SubHeader.TLabel")
         subtitle.place(x=20, y=48)
 
         # Logout button in header
@@ -71,7 +71,7 @@ class StaffDashboard:
         self.content_frame.pack(fill="both", expand=True)
 
         # Welcome message
-        welcome = ttk.Label(self.content_frame, text="Welcome, Staff!", font=("Segoe UI", 24, "bold"),
+        welcome = ttk.Label(self.content_frame, text="Welcome, Receptionist!", font=("Segoe UI", 24, "bold"),
                             foreground=self.primary_color, background=self.accent_color)
         welcome.pack(pady=(30, 10))
 
@@ -127,27 +127,27 @@ class StaffDashboard:
 
     # ----- Methods to open sub-windows (unchanged) -----
     def open_patient_registration(self):
-        from staff.patientRegistration import AddPatient
+        from Receptionist.patientRegistration import AddPatient
         win = tk.Toplevel(self.root)
         app = AddPatient(win)
 
     def open_appointment_booking(self):
-        from staff.appointmentBooking import AddAppointment
+        from Receptionist.appointmentBooking import AddAppointment
         win = tk.Toplevel(self.root)
         app = AddAppointment(win)
 
     def open_patient_checkin(self):
-        from staff.patientCheckin import PatientCheckin
+        from Receptionist.patientCheckin import PatientCheckin
         win = tk.Toplevel(self.root)
         app = PatientCheckin(win)
 
     def open_billing(self):
-        from staff.billing import AddBilling
+        from Receptionist.billing import AddBilling
         win = tk.Toplevel(self.root)
         app = AddBilling(win)
 
     def open_prescription(self):
-        from staff.prescription import Prescription
+        from Receptionist.prescription import Prescription
         win = tk.Toplevel(self.root)
         app = Prescription(win)
 
@@ -162,5 +162,5 @@ class StaffDashboard:
 
 if __name__ == "__main__":
     root = tk.Tk()
-    app = StaffDashboard(root)
+    app = ReceptionistDashboard(root)
     root.mainloop()

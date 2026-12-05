@@ -76,20 +76,20 @@ class AdminLogin:
                 return
 
             role = (admin.get('role') or '').strip().lower()
-            self.root.destroy()
-
-            if role == 'admin':
-                root_dash = tk.Tk()
+            if role in ('admin', 'super admin'):
                 from adminDashboard import AdminDashboard
-                app = AdminDashboard(root_dash)
-                root_dash.mainloop()
+                dashboard = AdminDashboard
             elif role == 'receptionist':
-                root_dash = tk.Tk()
                 from ReceptionistDashboard import ReceptionistDashboard
-                app = ReceptionistDashboard(root_dash)
-                root_dash.mainloop()
+                dashboard = ReceptionistDashboard
             else:
                 messagebox.showerror("Error", "Unknown role. Please contact administrator.")
+                return
+
+            self.root.destroy()
+            root_dash = tk.Tk()
+            app = dashboard(root_dash)
+            root_dash.mainloop()
 
         except Exception as e:
             messagebox.showerror("Database Error", str(e))

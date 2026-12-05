@@ -107,6 +107,8 @@ class AddAdmin:
         
     def save_admin(self):
         """Save admin to database"""
+        conn = None
+        cursor = None
         try:
             # Get form values
             name = self.name_entry.get().strip()
@@ -155,8 +157,6 @@ class AddAdmin:
             if existing_email:
                 messagebox.showerror("Error", "Email already exists")
                 self.email_entry.focus()
-                cursor.close()
-                conn.close()
                 return
             
             # Check for duplicate mobile
@@ -165,8 +165,6 @@ class AddAdmin:
             if existing_mobile:
                 messagebox.showerror("Error", "Mobile number already exists")
                 self.mobile_entry.focus()
-                cursor.close()
-                conn.close()
                 return
             
             # Confirm save
@@ -193,9 +191,6 @@ class AddAdmin:
             conn.commit()
             admin_id = cursor.lastrowid
 
-            cursor.close()
-            conn.close()
-
             if admin_id:
                 messagebox.showinfo("Success", "Admin added successfully!")
                 self.clear_form()
@@ -205,7 +200,14 @@ class AddAdmin:
                 messagebox.showerror("Error", "Failed to add admin")
                 
         except Exception as e:
+            if conn:
+                conn.rollback()
             messagebox.showerror("Error", f"Failed to save admin: {str(e)}")
+        finally:
+            if cursor:
+                cursor.close()
+            if conn:
+                conn.close()
     
     def refresh_manage_window(self):
         """Refresh the manage admin window if it exists"""
